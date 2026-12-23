@@ -1,0 +1,46 @@
+# Local coordination, settings and internal planning
+.agents/
+.claude/
+.codex/
+.vscode/
+.idea/
+.mcp.json
+AGENTS.md
+CLAUDE.md
+.github/copilot-instructions.md
+/IMPLEMENTATION.md
+/DELIVERY.md
+/release/PLAN.md
+
+# Credentials, local runtimes and execution records
+.env
+.env.*
+.azure/
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+*.jsonl
+*.har
+*.trace
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.executed.ipynb
+*.output.ipynb
+outputs/
+node_modules/
+~$*
+.DS_Store
+Thumbs.db
+
+# Disposable staging and rendered previews
+/release/out/
+/release/.test-*/
+/slides/rendered/
+/slides/preview/
+*.zip

@@ -1,0 +1,5 @@
+[
+  {"id":"D01","note":"Two USD 42 entries at Blue Kiosk. One is posted, the other pending. The caller disputes the second.","amount":42,"check":"Verify settlement of the pending item; a duplicate is not confirmed."},
+  {"id":"D02","note":"The caller disputes a ticket charge. No amount or receipt supplied.","amount":null,"check":"Obtain the transaction record; amount unknown."},
+  {"id":"D03","note":"USD 18 disputed. Merchant says it issued a reversal. No credit appears in the statement provided.","amount":18,"check":"Reconcile the ledger; the reversal is unconfirmed."}
+]
