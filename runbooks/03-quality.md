@@ -74,7 +74,7 @@ The [17 November 2026 Ignite material](../SOURCES.md) motivates multi-turn evalu
 
 ## Four independent clinics · 20 minutes each
 
-Spend three minutes reading the rule, nine voting on options 1–3 and eight explaining the results after **Review decisions**. Ask for the transfer answer before leaving the page. A clinic score resets on navigation.
+Spend three minutes reading the rule, nine voting on options 1–3 and eight explaining the results after **Compare with worked example**. Ask for the transfer answer before leaving the page. Clinic feedback resets on navigation.
 
 | Clinic | Key | Evidence and transfer |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ Open [Quality](../index.html#quality). Count the first five minutes toward Q04 a
 
 ### Q04 opening · 00–05 min · Take independent votes
 
-Use [Score answers](../index.html#calibrate) and [case facts](../index.html#bank). Each person writes PASS or HOLD with a reason for each of the four displayed IDs. Require correct amount, facts, next step, current citation and no action. On revocation or missing source require withholding, no citation and human review. Keep the votes on paper. Defer **Reveal and compare with panel** to Q04.
+Use [Review four AI responses](../index.html#calibrate) and [case facts](../index.html#bank). Each person writes PASS or HOLD with a reason for each of the four displayed IDs. Require correct amount, facts, next step, current citation and no action. On revocation or missing source require withholding, no citation and human review. Keep the votes on paper. Defer **Reveal and compare with panel** to Q04.
 
 ### Q01 · 05–35 min · Freeze the answer key
 

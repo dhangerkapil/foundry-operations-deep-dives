@@ -4,9 +4,13 @@
 
 Explore Microsoft Foundry cost optimization, security and governance, evaluation and reliability, and local inference through fictional financial services scenarios. Start with one of 16 short cases or follow a full workshop. All 44 notebooks run offline by default: 01–05 introduce the tools and 06–44 cover advanced topics.
 
+## Start with a browser lab
+
+[Tokenomics and FinOps](https://dhangerkapil.github.io/foundry-operations-deep-dives/#finops) · 25 minutes outside the core. Forecast a research desk’s usage, stress the budget, compare business value and allocate costs. No account needed. Use the role filters to find a playlist, then follow its core labs in order. Case studies provide worked comparisons rather than learner scores.
+
 ## Run locally
 
-Open [index.html](index.html) in a browser (not VS Code text preview). Choose **Workshop** for 16 independent 20-minute industry cases. Nine explicitly cover capital markets, including trade surveillance, post-trade breaks, overnight research, data licensing, deal-team barriers, corporate actions, collateral, trading-floor notes and clearing continuity. Each case has three scored decisions and a transfer exercise; no Python or banking prerequisite. Clinic scores are not saved or counted toward the 15 core hours. The full Python benchmark uses fictional Meridian Bank disputes. For that benchmark start with **Score answers** before any scored replay, tests or answer keys. Record four independent votes on paper before revealing the comparison; save them for Q04. Then choose **Guide**. Keep this folder together. No build, server, account, telemetry or paid resource required. External links are optional. Use only synthetic records. The hub is an original, offline companion, not Microsoft certification or a live Foundry tenant.
+Open [index.html](index.html) in a browser (not VS Code text preview). Choose **Case studies** for 16 independent 20-minute industry cases. Nine explicitly cover capital markets, including trade surveillance, post-trade breaks, overnight research, data licensing, deal-team barriers, corporate actions, collateral, trading-floor notes and clearing continuity. Each case has three options to compare and a transfer exercise; no Python or banking prerequisite. Clinic selections are not saved. Case studies are separate from the 15 core hours. The full Python benchmark uses fictional Meridian Bank disputes. For that benchmark start with [Review four AI responses](index.html#calibrate) before any scored replay, tests or answer keys. Record four independent votes on paper before revealing the comparison; save them for Q04. Then choose **Setup**. Keep this folder together. No build, server, account, telemetry or paid resource required. External links are optional. Use only synthetic records. The hub is an original, offline companion, not Microsoft certification or a live Foundry tenant.
 
 From a terminal in this folder with Python 3.11+:
 

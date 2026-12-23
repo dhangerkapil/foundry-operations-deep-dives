@@ -16,7 +16,7 @@ Keep the routes independent. Add 15 minutes for readiness and schedule breaks se
 
 1. Extract the full package. Open [index.html](../index.html) locally. Clinics need only the browser. For commands, work beside that file using Python 3.11+ with assertions enabled. The standard library suffices. No device lab, downloads, cluster, license acquisition, cloud account or network is needed.
 2. On a clean copy privately run the checks below. Expect passing tests and an `ok` summary with ten code cells, two worked checks passed and two learner exercises pending. Blank stubs are expected. Stop on a lint error, failed solution or failed test.
-3. For groups taking the banking benchmark, use [Score answers](../index.html#calibrate) before any learner tests, replays or answer keys. Collect the four votes and reasons independently on paper for Q04. Count the panel once in Quality calibration. Label already exposed votes as practice.
+3. For groups taking the banking benchmark, use [Review four AI responses](../index.html#calibrate) before any learner tests, replays or answer keys. Collect the four votes and reasons independently on paper for Q04. Count the panel once in Quality calibration. Label already exposed votes as practice.
 4. Assign an operator, a data owner and a second reviewer. Supply a [decision worksheet](../decision.md), paper and six session cards. Record the policy before disclosing the proposed host. Have the reviewer try a missed dependency, then swap roles.
 
 ```powershell
@@ -53,7 +53,7 @@ python -B -c "from markets.run_notebooks import execute; execute('04-local.ipynb
 
 ## Four independent clinics · 20 minutes each
 
-Use three minutes to name the rule, nine to vote on options 1–3 and eight to select **Review decisions**, defend each vote and answer the transfer question. Record the result before leaving. A PASS here qualifies only for a simulated trial.
+Use three minutes to name the rule, nine to vote on options 1–3 and eight to select **Compare with worked example**, defend each vote and answer the transfer question. Record the result before leaving. A PASS here qualifies only for a simulated trial.
 
 | Clinic | Key | Reason and transfer |
 | --- | --- | --- |

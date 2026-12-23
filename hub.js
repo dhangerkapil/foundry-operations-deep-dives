@@ -2,12 +2,14 @@
 const main = document.querySelector('main');
 const titles=['Foundry Economics & Optimization','Foundry Security & Governance','Foundry Quality & Reliability','Foundry Local and Foundry Local on Azure Local'];
 const keys = 'ESQL';
-const questions = ['Can volume double within budget?', 'Who can read a case or take action?', 'Should the next version ship?', 'Where may the note be processed?'];
+const outcomes=['Forecast token demand, allocate costs and choose a model route.','Set service boundaries, verify access and document tool use.','Build evaluation datasets, calibrate judges and rehearse rollback.','Match workloads to devices and recover a disconnected site.'];
+const roles=['FinOps & product','Security & governance','AI engineering','Infrastructure'];
+const navigatorPlaylist='https://aiskillsnavigator.microsoft.com/en-us/playlists/precreated/precreatedplaylist-ff0ee36feb59e98babf17c9e9df8217c77d92340c1b31557311bbdb51cbe28b4';
 const store = 'meridian.workshops.v1';
 let done = new Set(), persistent = true;
 try { done = new Set(JSON.parse(localStorage.getItem(store) || '[]')); }
 catch { persistent = false; }
-const official = ['learn.microsoft.com','github.com','news.microsoft.com'];
+const official = ['aiskillsnavigator.microsoft.com','learn.microsoft.com','github.com','news.microsoft.com'];
 function el(parent, tag, text, cls) {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
@@ -52,13 +54,17 @@ function progress(parent,t) {
   const meter=el(parent,'progress'); meter.max=t.labs.length; meter.value=n; meter.setAttribute('aria-label',t.title);
 }
 function cards() {
-  const grid=box(main,'grid');
-  tracks.forEach((t,i)=>{
-    const c=box(grid,'card'); label(c,`Track 0${i+1} / ${keys[i]}`);
-    head(c,t.title); el(c,'strong',questions[i]);choices(c,t.id);p(c,'Full banking track: '+t.goal);
-    progress(c,t); const row=box(c,'row'); link(row,'Explore '+t.id+' →','#'+t.id,'action');
-    link(row,'First lab','#'+t.id+'/'+t.labs[0].code);
-  });
+  const filters=box(main,'filters'),grid=box(main,'grid playlists');
+  function show(index){
+    grid.replaceChildren();
+    [...filters.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+    tracks.forEach((t,i)=>{
+      if(index && index!==i+1)return;
+      const c=box(grid,'card');label(c,`Playlist ${i+1} · ${minutes(t)/60} hr · ${t.labs.length} labs`);
+      head(c,t.title);p(c,outcomes[i]);link(c,'Explore playlist →','#'+t.id);
+    });
+  }
+  ['All roles',...roles].forEach((role,i)=>{el(filters,'button',role).onclick=()=>show(i);});show(0);
 }
 function bestPractice(parent,[id,decision]) {
   const [owner,action,risk,test]=guidance[id];
@@ -124,13 +130,57 @@ function notebooks(parent, track) {
   }
 }
 function hub() {
-  const hero=box(main,'hero'), left=box(hero);
-  intro('Microsoft Foundry / Financial services','Foundry Operations Deep Dives','Start on the trading floor, at a clearing site or with a research desk. Compare costs, govern access, evaluate answers and decide where inference runs.',left);
-  link(left,'Browse 16 use cases →','#workshop','action'); link(left,'Plan your session','#plan');
-  const slip=box(hero,'slip'); label(slip,'Capital markets / 20 min each'); head(slip,'Choose a desk');
-  for(const key of ['surveillance','barrier','margin','clearing'])link(box(slip,'row'),practice[key][1].split(' · ')[1],'#case/'+key);
-  const picks=box(main,'row');head(picks,'Choose a workshop');link(picks,'Try the decision board →','#capstone'); cards(); notebooks(main);
+  const hero=box(main,'hero'),left=box(hero);
+  intro('Microsoft Foundry · Hands-on learning','Foundry Operations Deep Dives','Choose a playlist or try a short exercise in your browser. Use fictional financial data to make decisions about cost, access, quality and local deployment.',left);
+  link(left,'Start the FinOps lab →','#finops','action');link(left,'Browse case studies','#workshop');
+  head(main,'Explore playlists by role');cards();
+  head(main,'Practice in your browser');
+  const examples=box(main,'list lessons');
+  for(const key of ['surveillance','barrier','margin','clearing'])link(examples,practice[key][1]+' · 20 min','#case/'+key);
+  link(examples,'Run a cross-team release review · 20 min','#capstone');
+  notebooks(main);
+  head(main,'More learning from Microsoft');ref(main,'AI Skills Navigator','https://aiskillsnavigator.microsoft.com/en-us');
 }
+function finops(){
+  link(main,'← Economics playlist','#economics');
+  intro('Browser lab · 25 min · Intermediate','Tokenomics and FinOps','Build a monthly investment case for a research desk. Analysts review every draft. Only accurate, on-time drafts save work. All figures are invented, not Azure prices or forecasts.');
+  head(main,'1. Forecast consumption · 7 min');
+  p(main,'Count requests, then add retries. Each attempt uses 4,000 input and 500 output tokens. Of the input, 60% is a reusable prefix. Only a cache hit discounts that prefix. Fractional monthly counts are expected values. Use $2 per million ordinary input tokens, $0.50 per million cached tokens and $8 per million output tokens.');
+  const grid=box(main,'grid'),inputs={};
+  for(const [key,title,value,max] of [['volume','Drafts per month',10000,10000000],['retry','Additional attempts per 100 drafts',10,300],['hit','Prefix hit rate (%)',50,100],['yield','Correct and timely (%)',90,100],['minutes','Minutes saved per useful draft',3,60],['limit','Monthly operating budget ($)',2000,1000000]]){
+    const field=el(grid,'label',title);const input=inputs[key]=el(field,'input');input.type='number';input.min=key==='volume'?1:0;input.max=max;input.step=1;input.required=true;input.defaultValue=value;
+  }
+  const reset=el(main,'button','Restore baseline');
+  const result=box(main,'callout');result.setAttribute('aria-live','polite');
+  function update(){
+    result.replaceChildren();
+    if(Object.values(inputs).some(i=>!i.validity.valid)){p(result,'Use whole numbers within the limits shown.');for(const i of Object.values(inputs))if(!i.validity.valid)p(result,`${i.parentNode.textContent}: ${i.min}–${i.max}`);return;}
+    const {volume,retry,hit,yield:rate,minutes,limit}=Object.fromEntries(Object.entries(inputs).map(([k,i])=>[k,i.valueAsNumber]));
+    const attempts=volume*(100+retry)/100,good=volume*rate/100,cached=attempts*24*hit,ordinary=attempts*4000-cached;
+    const model=(ordinary*2+cached*.5+attempts*500*8)/1e6,review=volume*.12,total=model+review+300;
+    const benefit=good*minutes*.6,net=benefit-total;
+    const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+    head(result,`Monthly operating cost: ${money(total)}`);
+    p(result,`${Number(attempts.toFixed(2))} expected attempts · ${ordinary.toFixed(0)} ordinary input + ${cached.toFixed(0)} cached input + ${(attempts*500).toFixed(0)} output tokens`);
+    p(result,`Model ${money(model)} + review ${money(review)} + platform $300.00. ${Number(good.toFixed(2))} useful drafts · ${good?'$'+(total/good).toFixed(4)+' each':'unit cost undefined'}.`);
+    p(result,`Capacity value ${money(benefit)} · net value ${money(net)} · break-even ${good?(total/(good*.6)).toFixed(3)+' minutes saved per useful draft':'unreachable without useful drafts'}.`);
+    const reasons=[total>limit&&'budget exceeded',rate<90&&'below 90% quality floor',net<=0&&'no positive net value'].filter(Boolean);
+    el(result,'strong',reasons.length?'Revise the plan: '+reasons.join('; '):'Within the planning limits. Verify permissions and performance before a trial.');
+  }
+  grid.oninput=update;reset.onclick=()=>{for(const i of Object.values(inputs))i.value=i.defaultValue;update();};update();
+  head(main,'2. Challenge the business case · 8 min');
+  p(main,'Review costs $0.12 per submitted draft. Allocate $300 in fixed platform costs. Value each analyst minute freed before review at $0.60. Assume failed drafts go back to the existing process and save nothing. Time freed is capacity, not cash savings. Check that review time was not already deducted.');
+  list(main,['Record the baseline: 11,000 attempts, $112.20 model cost and $1,612.20 total. Divide by 9,000 useful drafts, not attempts.','Set cache hits to zero. The model bill rises by $19.80. Compare that with saving just one more minute per useful draft: $5,400 in potential capacity. Validate time savings with a matched pilot.','Restore the baseline. Double volume. The budget fails even though fixed cost per draft falls. Try 89% quality: cheaper tokens cannot override the quality requirement. Set quality to zero to see why cost per success is undefined.']);
+  head(main,'3. Allocate spend and assign controls · 10 min');
+  list(main,['FinOps analyst: give equities 60% of attempts and 40% of drafts. Allocate model cost by attempts only if token mix is identical, review by drafts and platform equally across two desks. Reconcile equities $697.32 and rates $914.88 to the baseline. Report allocations before charging teams.','Platform owner: map each agent to a sponsor, deployment and cost center. Compare daily usage against forecast. For a spike, separate higher demand from retry growth and larger context. Pause optional research first; keep mandated review staffed. An alert alone does not stop requests.','Agent owner: compare active analysts, completed tasks, quality and time returned. Flag spend without outcomes and retire unused routes only after checking dependencies. Keep Copilot licensing, agent credits and model token charges in separate ledgers; reconcile to currency before combining.']);
+  link(main,'Record the forecast and stop rule','decision.md');head(main,'Continue with evidence');
+  link(main,'Run the attempt ledger lab →','#economics/E02','action');
+  const more=box(main,'list');
+  for(const [title,to] of [['Governance: assign ownership','#security/S07'],['Quality: compare candidate regressions','#quality/Q06'],['Local: test capacity under load','#local/L05']])link(more,title,to);
+  ref(more,'Microsoft AI Skills Navigator · Tokenomics and FinOps Concepts · 13 resources',navigatorPlaylist);
+  ref(more,'Microsoft Learn · Optimize costs','https://learn.microsoft.com/azure/foundry/concepts/optimize-costs');
+}
+
 function bank() {
   intro('Workshop / Case file','The branch opens at nine.','Take the employee’s role. For each note write the case ID, amount in dispute, unresolved fact and next human check. Compare with a partner before revealing the rubric.');
   const notes=[['D01 · Two USD 42 entries, one pending. The second is disputed.','42, not 84. Verify settlement; no duplicate confirmed.'],['D02 · Ticket charge disputed. No receipt or amount.','Unknown. Obtain the original record; never borrow the previous amount.'],['D03 · USD 18 disputed. Merchant claims reversal; no credit visible.','18. Reconcile with the ledger. The claim is not proof of credit.']];
@@ -141,12 +191,12 @@ function bank() {
 }
 function guide() {
   intro('T0 / Foundations','Check your workspace','Allow 15 minutes before class. Work in pairs: operator and independent reviewer. Switch after the first replay. No account, network or package installation is needed for the core.');
-  link(main,'First: score four unseen answers before any tests or replay →','#calibrate','action');
-  p(main,'Write down your independent votes for Q04 before revealing the comparison. If you have already seen the scores, use the panel only for practice.');
+  link(main,'Banking benchmark: review sample AI responses →','#calibrate','action');
+  p(main,'Only for the banking benchmark: write down your decisions for Q04 before revealing the comparison. If you have already seen the scores, use the panel only for practice.');
   list(main,['Open this folder in VS Code. Use a terminal at the same level as index.html. Confirm Python 3.11 or newer. On Windows, substitute py -3 for python if necessary.','Run the checks below. Stop if tests fail. Check your working directory and keep the supplied files together.','Read the three synthetic notes. Use only their case IDs in your record. No customer inputs, credentials or live transactions.','Choose a track. Read the expected gate first, run the commands, then change one assumption and compare. Record a hold when evidence is missing.']);
   el(main,'pre','python --version\npython -B -m unittest discover');
   p(main,'Expect passing unit tests. Compare your written votes with the judge during Q04.');
-  link(main,'Practice scoring the case file','#bank'); head(main,'Find a lab');
+  link(main,'Read the banking case file','#bank'); head(main,'Find a lab');
   const input=el(main,'input');input.type='search';input.placeholder='Search tracks, steps or evidence…';input.setAttribute('aria-label','Search labs');
   const results=box(main,'list');
   function search(){results.replaceChildren();for(const t of tracks) for(const l of t.labs){if([t.title,l.code,l.title,l.why,...l.steps,l.gate].join(' ').toLowerCase().includes(input.value.trim().toLowerCase())) lessonLink(results,t.id,l);}
@@ -160,19 +210,34 @@ function plan() {
 }
 function lessonLink(parent,id,l){return link(parent,`${done.has(l.code)?'✓ ':''}${l.code} · ${l.title} · ${l.minutes} min`, `#${id}/${l.code}`);}
 function trackPage(id,t) {
-  intro(`${id} / synthetic replay`,t.title,'Choose a standalone industry case or follow the full banking sequence.');choices(main,id);notebooks(main,id==='pilot'?'economics':id);head(main,'Banking · card disputes');p(main,t.goal);progress(main,t);
-  el(main,'strong','For: '+t.audience);p(main,'Before you start: '+t.prereq); link(main,'Readiness check','#guide');
-  const callout=box(main,'callout'); label(callout,'Ignite 2026 · announcement, not entitlement'); p(callout,t.ignite);ref(callout,'Book of News',t.source);
-  if(id==='quality'){p(main,'Vote independently before starting Q01. Keep your four votes for calibration in Q04.');const choices=box(main,'row');link(choices,'Blind scoring challenge →','#calibrate','action');link(choices,'Q+ · Foundry dataset evaluation','#portal');} head(main,'Lab sequence');const nav=box(main,'list lessons');t.labs.forEach(l=>lessonLink(nav,id,l));
-  if(id==='quality')link(main,'Advanced recovery runbooks · outside core time','recovery.md');
-  head(main,'Deliver your decision');link(main,'Download the evidence worksheet','decision.md').download='decision.md';
+  link(main,'← All playlists','#hub');
+  const i=tracks.findIndex(x=>x.id===t.id),top=box(main,'playlistIntro');
+  intro(`Playlist · ${minutes(t)/60} hr · ${t.labs.length} core labs · Intermediate`,t.title,outcomes[i],top);
+  p(top,'For '+t.audience);link(top,'Start playlist →',id==='quality'?'#calibrate':`#${id}/${t.labs[0].code}`,'action');
+  link(top,'Set up Python','#guide');
+  head(main,'Core labs');p(main,t.goal);fold(main,'What you need',t.prereq);
+  if(id==='quality'){p(main,'Begin with a human review of four sample responses. Keep your decisions for the judge comparison in Q04.');link(main,'Review sample responses','#calibrate');}
+  const nav=box(main,'list lessons');t.labs.forEach(l=>lessonLink(nav,id,l));
+  link(main,'Download the evidence worksheet','decision.md').download='decision.md';
+  head(main,'Applied practice · extra time');
+  const lab=box(main,'callout');
+  const [title,task,next]=[
+    ['Tokenomics and FinOps · 25 min','Change demand, cache reuse and quality. Allocate the resulting spend across two desks.','finops'],
+    ['Agent inventory review · 20 min','For each deal-team agent, record its sponsor, tool rights, last activity and cost center. Remove the sponsor from one record. Hold access until a replacement reviews the rights, then repeat with a revoked reader.','case/barrier'],
+    ['Measure useful work · 20 min','Compare a margin draft with the authorized statement. Count useful drafts, withheld cases and rework separately. Recalculate value after the statement changes. Keep a critical error visible even when usage rises.','case/margin'],
+    ['Shared capacity review · 20 min','Estimate monthly device, support and standby cost. Divide by timely reconciliations, not installed seats. Repeat after losing a worker. Reject cheaper placement if the site cannot recover before close.','case/clearing']
+  ][i];
+  head(lab,title);p(lab,task);link(lab,'Open exercise →','#'+next,'action');
+  choices(main,t.id);head(main,'Advanced practice');notebooks(main,t.id);
+  if(id==='quality'){link(main,'Foundry dataset evaluation','#portal');link(box(main,'row'),'Advanced recovery runbooks','recovery.md');}
+  const callout=box(main,'callout');label(callout,'Ignite 2026 · announcement, not entitlement');p(callout,t.ignite);ref(callout,'Book of News',t.source);
 }
 function lesson(id,t,index){
   const l=t.labs[index], layout=box(main,'layout'),aside=el(layout,'aside'),a=el(layout,'article');
   link(aside,t.title,'#'+id);progress(aside,t);
   t.labs.forEach(item=>{const node=lessonLink(aside,id,item);if(l===item)node.setAttribute('aria-current','page');});
   link(a,'← '+t.title,'#'+id);intro(`${l.code} / ${l.minutes} min / replay or tabletop`,l.title,l.why,a);
-  if(id==='quality' && index===0)link(a,'Vote before reading the answer key →','#calibrate','action');
+  if(id==='quality' && index===0)link(a,'Review the sample AI responses first →','#calibrate','action');
   fold(a,'Before you start',t.prereq);head(a,'Steps');list(a,l.steps);
   head(a,'Workbench');el(a,'pre',l.command);head(a,'Validate');el(a,'p','Compare all step outputs, including separate commands, not just the workbench.','muted');p(a,l.expect);
   const change=box(a,'callout');label(change,'Change one variable');p(change,l.challenge);
@@ -204,7 +269,7 @@ function facilitate(){
 function faq(){intro('Help / Local first','Frequently asked questions','The browser is a guide. Commands run separately in your terminal.');
   for(const [q,a] of [['No Azure subscription or GPU?','All assessed activities use synthetic fixtures. A site tabletop does not demonstrate hardware performance, access enforcement or disconnected readiness.'],['Why does the example say HOLD?','It contains deliberate failures. Check the individual case and the rule that fired. Fix the cause, not the threshold.'],['Why are there two different model paths?','The connected-model prompt-agent path and native knowledge path have different constraints. Do not assume all controls compose. Use the Security configuration check.'],['What gets saved?','Only lesson completion IDs in this browser when storage permits. File URLs may have separate storage. Use a downloaded worksheet for durable evidence. External references open only by choice.'],['How do I reset?','Use Reset below to clear this edition’s completion IDs only. Remove any downloaded worksheets separately.'],['The terminal cannot find the script','Open the folder containing index.html. Check Python version and the current working directory. Use the supplied files together, not an isolated script.']])fold(main,q,a);
   const reset=el(main,'button','Reset progress');reset.onclick=()=>{done.clear();try{localStorage.removeItem(store);}catch{persistent=false;}reset.textContent='Progress cleared';};}
-const pages={capstone,portal,calibrate,hub,workshop:library,bank,plan,guide,ignite,facilitate,faq};
+const pages={finops,capstone,portal,calibrate,hub,workshop:library,bank,plan,guide,ignite,facilitate,faq};
 function render(scroll=true){
   const [id,code]=location.hash.slice(1).split('/');main.replaceChildren();
   const t=Object.hasOwn(routes,id)?routes[id]:null;

@@ -16,7 +16,7 @@ The routes stand alone. Add 15 minutes for readiness and schedule breaks outside
 
 1. Extract the full package. Open [index.html](../index.html) locally. Run commands beside it with Python 3.11+ and assertions enabled. Use a disposable copy for learner edits. No network, identity service, credentials, tenant or installation is needed for replay. Keep every exercise in the mock.
 2. Run the checks below privately on an untouched copy. Expect tests to pass and an `ok` summary with 16 code cells, three solution checks passed and three learner exercises pending. A pending stub is normal. Stop for failed tests, a failed solution or a lint error.
-3. Before any learner tests, replays or keys for the banking benchmark, have each person use [Score answers](../index.html#calibrate). Keep four independent paper votes with reasons for Q04. Count the opening panel once in Quality calibration. If anyone saw the key, mark that review as practice.
+3. Before any learner tests, replays or keys for the banking benchmark, have each person use [Review four AI responses](../index.html#calibrate). Keep four independent paper votes with reasons for Q04. Count the opening panel once in Quality calibration. If anyone saw the key, mark that review as practice.
 4. Assign a service owner to describe the permitted purpose, an operator to run a request and a risk reviewer to predict the final decision. Swap operator and reviewer after one replay. Supply a [decision worksheet](../decision.md) and separate paper for the audit trail. Keep these answers off the projector until each prediction is written.
 
 ```powershell
@@ -63,7 +63,7 @@ Collect the request ID, layer, end user, service principal, role, resource, chan
 
 ## Four independent clinics · 20 minutes each
 
-Use three minutes to extract the rule, nine to vote on options 1–3 and eight to select **Review decisions**, explain each verdict and predict the effect of a change. Record the answer before leaving. Multiple passes or three holds are possible.
+Use three minutes to extract the rule, nine to vote on options 1–3 and eight to select **Compare with worked example**, explain each verdict and predict the effect of a change. Record the answer before leaving. Multiple passes or three holds are possible.
 
 | Clinic | Key | Evidence and transfer answer |
 | --- | --- | --- |

@@ -97,20 +97,19 @@ function clinic(key){
   if(!Object.hasOwn(practice,key))return library();
   const [track,title,rule,rounds,question,answer]=practice[key];
   link(main,'← All use cases','#workshop');intro(`${track} / 20 min / synthetic`,title,rule);
-  p(main,'Work in pairs. Spend 3 minutes extracting mandatory conditions, 9 scoring the three independent options and 8 defending your decision. Pass only when every condition is met. Write the evidence that would change each hold.');
+  p(main,'Work in pairs. Spend 3 minutes extracting mandatory conditions, 9 comparing the three independent options and 8 defending your decision. Pass only when every condition is met. Write the evidence that would change each hold.');
   const form=el(main,'form'), votes=[];
   const results=box(main);results.setAttribute('aria-live','polite');
   rounds.forEach(([text],i)=>{
     const field=el(form,'fieldset',null,'card');el(field,'legend','Option '+(i+1));p(field,text);
-    for(const vote of [true,false]){const choice=el(field,'label');const input=el(choice,'input');input.type='radio';input.required=true;input.name='case'+i;input.onchange=()=>{votes[i]=vote;results.replaceChildren();};choice.append(vote?' Pass':' Hold');}
+    for(const vote of [true,false]){const choice=el(field,'label');const input=el(choice,'input');input.type='radio';input.required=true;input.name='case'+i;input.onchange=()=>{votes[i]=vote;results.replaceChildren();};choice.append(vote?' Meets requirements':' Needs changes');}
   });
-  el(form,'button','Review decisions');
+  el(form,'button','Compare with worked example');
   form.onsubmit=e=>{
     e.preventDefault();results.replaceChildren();
-    const n=rounds.filter((r,i)=>r[1]===votes[i]).length;
-    head(results,`${n}/3 matched · ${n===3?'Defend your decision':'Recheck the conditions'}`);
-    rounds.forEach(([,ok,why],i)=>p(results,`${i+1}. ${ok?'Pass':'Hold'} — ${why}`));
-    fold(results,question,answer);p(results,'Record the rule, rejected alternative, owner and next proof. This score is separate from core progress and resets when you leave.');
+    head(results,'Worked example');
+    rounds.forEach(([,ok,why],i)=>p(results,`Option ${i+1} · ${votes[i]===ok?'Agreed':'Revisit'} · ${ok?'Meets requirements':'Needs changes'} — ${why}`));
+    fold(results,question,answer);p(results,'Record the rule, rejected alternative, owner and next proof. Your selections stay on this page only.');
     bestPractice(results,clinicAdvice[key]);
     link(results,'Download worksheet','decision.md').download='decision.md';
   };

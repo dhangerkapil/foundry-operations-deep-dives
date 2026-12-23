@@ -45,11 +45,26 @@ with sync_playwright() as driver:
         assert page.locator('.grid .card').count() == 4
         page.keyboard.press('Tab')
         assert page.evaluate('document.activeElement.tagName') == 'A'
+        page.get_by_role('button', name='AI engineering').click()
+        assert page.locator('.playlists a').get_attribute('href') == '#quality'
+        page.get_by_role('button', name='All roles').click()
+        assert page.locator('.playlists a').count() == 4
         check_guide(page)
-        for section in ['hub', 'plan', 'guide', 'workshop', 'ignite', 'faq', 'facilitate', 'calibrate']:
+        for section in ['hub', 'plan', 'guide', 'workshop', 'finops']:
             page.goto(url + '#' + section)
             page.wait_for_function('document.querySelector("nav a[aria-current]")?.hash===location.hash')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), section
+        result = page.locator('[aria-live]')
+        assert '$1,612.20' in result.inner_text()
+        page.get_by_label('Prefix hit rate').fill('0')
+        assert '$1,632.00' in result.inner_text()
+        page.get_by_label('Correct and timely').fill('0')
+        assert 'undefined' in result.inner_text()
+        page.get_by_label('Correct and timely').fill('101')
+        assert 'whole numbers' in result.inner_text()
+        page.get_by_role('button', name='Restore baseline').click()
+        page.get_by_label('Drafts per month').fill('20000')
+        assert 'budget exceeded' in result.inner_text()
         page.goto(url+'#workshop')
         page.locator('a[href^="#case/"]').first.wait_for()
         routes = page.locator('a[href^="#case/"]').evaluate_all('links => links.map(a => a.hash)')
@@ -62,13 +77,13 @@ with sync_playwright() as driver:
         for dest in routes:
             expected = answers[dest.split('/')[-1]]
             page.goto(url+dest)
-            page.get_by_role('button',name='Review decisions').wait_for()
+            page.get_by_role('button',name='Compare with worked example').wait_for()
             panel = page.locator('[aria-live] .guidance')
             assert not panel.count()
             for i, decision in enumerate(expected):
                 page.locator('fieldset').nth(i).locator('input').nth(1-int(decision)).check()
             page.locator('form button').click()
-            assert '3/3' in page.locator('[aria-live]').inner_text(), dest
+            assert page.locator('[aria-live]').inner_text().count('Agreed') == 3, dest
             page.locator('[aria-live] details:not(.guidance) summary').click()
             page.locator('[aria-live] .guidance summary').click()
             check_panel(panel, clinic_topics[dest.split('/')[-1]])
@@ -79,11 +94,11 @@ with sync_playwright() as driver:
             page.locator('fieldset').first.locator('input').nth(int(expected[0])).check()
             assert not panel.count()
             page.locator('form button').click()
-            assert '2/3' in page.locator('[aria-live]').inner_text()
+            assert 'Revisit' in page.locator('[aria-live]').inner_text()
             page.goto(url+'#workshop')
             page.locator('a[href^="#case/"]').first.wait_for()
             page.goto(url+dest)
-            page.get_by_role('button',name='Review decisions').wait_for()
+            page.get_by_role('button',name='Compare with worked example').wait_for()
             assert not page.locator('input:checked').count()
             assert not page.locator('[aria-live]').inner_text()
         page.goto(url+'#economics/E01')
@@ -113,7 +128,7 @@ with sync_playwright() as driver:
         for idx, choice in enumerate([0, 0, 0, 1]):
             page.locator('fieldset').nth(idx).locator('input').nth(choice).check()
         page.locator('form button').click()
-        assert '4/4' in page.locator('[aria-live]').inner_text()
+        assert 'Release decision' in page.locator('[aria-live]').inner_text()
         for track in ('economics', 'security', 'quality', 'local', 'pilot'):
             page.goto(url+'#'+track)
             page.locator('.lessons a').first.wait_for()

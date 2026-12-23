@@ -17,7 +17,7 @@ Start anywhere. The pilot shares completion marks with the full route. Keep clin
 
 1. Extract the complete workshop package. Open [index.html](../index.html) in a browser and work in the folder containing it. A clinic only needs the local browser. For Python work, use Python 3.11+ with assertions enabled. The standard library suffices offline. Leave accounts, model services and downloads out of class.
 2. Privately run the checks below on an untouched copy. Expect passing tests and an `ok` summary with 19 code cells, four worked checks passed and four learner exercises pending. A blank learner cell is expected. A failed solution stops the lab.
-3. For anyone taking the banking benchmark, open [Score answers](../index.html#calibrate) **before** learner tests, replays or answer keys. Collect four independent paper votes and reasons for Q04 before revealing anything. Count that panel once in Quality calibration. If already exposed, mark the votes as practice.
+3. For anyone taking the banking benchmark, open [Review four AI responses](../index.html#calibrate) **before** learner tests, replays or answer keys. Collect four independent paper votes and reasons for Q04 before revealing anything. Count that panel once in Quality calibration. If already exposed, mark the votes as practice.
 4. Give each table a [decision worksheet](../decision.md). Assign an operator, an independent reviewer and a budget owner. Have partners swap after the first replay. Ask for the unit, deadline and stop rule before each run. Keep the answer key off the shared display.
 
 ```powershell
@@ -55,7 +55,7 @@ python -B -c "from markets.run_notebooks import execute; execute('01-economics.i
 
 ## Four independent clinics · 20 minutes each
 
-Read the rule for three minutes, score all three options independently for nine, then select **Review decisions** and defend the result for eight. Read the keys left to right in option order. Record the transfer answer before leaving the page, as the score resets.
+Read the rule for three minutes, score all three options independently for nine, then select **Compare with worked example** and defend the result for eight. Read the keys left to right in option order. Record the transfer answer before leaving the page, as the selections reset.
 
 | Clinic | Key | Decisive evidence and transfer |
 | --- | --- | --- |
