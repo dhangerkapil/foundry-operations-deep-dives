@@ -172,3 +172,9 @@ Use the core placement deck as the brief. Assign endpoint engineer, disconnected
 3. **20, 75 min.** Rehearse loss of a shared site. Identify the last complete recovery point, route work conservatively and reconcile queued work before reopening. An incomplete restore must not be treated as freshness.
 
 Collect the placement justification, package acceptance record, capacity boundary and recovery decision. If the team assumes a network fallback, remove connectivity and rerun. Transfer to 36: distinguish missing local evidence from a genuine zero balance; preserve human review when disconnected.
+
+## Optional monthly AI spend review · outside core hours
+
+[Open the browser exercise](../index.html#portfolio) · [Record evidence](../decision.md) · [Source map](../NAVIGATOR.md)
+
+After the 35-minute monthly review, use the separate 19 fixture. Nominate a site operator to remove one slot and a finance partner to verify standby cost. For a single outage day and 200 manual slots the lean plan costs $4,374 but misses 100 items. Test a failed spare: the fee remains even when the slot is unusable. Require a verified restoration and reconcile the backlog before reopening.

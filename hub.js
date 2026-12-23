@@ -136,10 +136,11 @@ function hub() {
   head(main,'Explore playlists by role');cards();
   head(main,'Practice in your browser');
   const examples=box(main,'list lessons');
+  link(examples,'Run a monthly AI spend review · 35 min','#portfolio');
   for(const key of ['surveillance','barrier','margin','clearing'])link(examples,practice[key][1]+' · 20 min','#case/'+key);
   link(examples,'Run a cross-team release review · 20 min','#capstone');
   notebooks(main);
-  head(main,'More learning from Microsoft');ref(main,'AI Skills Navigator','https://aiskillsnavigator.microsoft.com/en-us');
+  head(main,'More learning from Microsoft');link(box(main,'row'),'Compare this curriculum with the Microsoft playlist','NAVIGATOR.md');ref(main,'AI Skills Navigator','https://aiskillsnavigator.microsoft.com/en-us');
 }
 function finops(){
   link(main,'← Economics playlist','#economics');
@@ -167,6 +168,7 @@ function finops(){
     const reasons=[total>limit&&'budget exceeded',rate<90&&'below 90% quality floor',net<=0&&'no positive net value'].filter(Boolean);
     el(result,'strong',reasons.length?'Revise the plan: '+reasons.join('; '):'Within the planning limits. Verify permissions and performance before a trial.');
   }
+  window.onpageshow=()=>setTimeout(()=>{if(grid.isConnected)update();},0);
   grid.oninput=update;reset.onclick=()=>{for(const i of Object.values(inputs))i.value=i.defaultValue;update();};update();
   head(main,'2. Challenge the business case · 8 min');
   p(main,'Review costs $0.12 per submitted draft. Allocate $300 in fixed platform costs. Value each analyst minute freed before review at $0.60. Assume failed drafts go back to the existing process and save nothing. Time freed is capacity, not cash savings. Check that review time was not already deducted.');
@@ -174,10 +176,11 @@ function finops(){
   head(main,'3. Allocate spend and assign controls · 10 min');
   list(main,['FinOps analyst: give equities 60% of attempts and 40% of drafts. Allocate model cost by attempts only if token mix is identical, review by drafts and platform equally across two desks. Reconcile equities $697.32 and rates $914.88 to the baseline. Report allocations before charging teams.','Platform owner: map each agent to a sponsor, deployment and cost center. Compare daily usage against forecast. For a spike, separate higher demand from retry growth and larger context. Pause optional research first; keep mandated review staffed. An alert alone does not stop requests.','Agent owner: compare active analysts, completed tasks, quality and time returned. Flag spend without outcomes and retire unused routes only after checking dependencies. Keep Copilot licensing, agent credits and model token charges in separate ledgers; reconcile to currency before combining.']);
   link(main,'Record the forecast and stop rule','decision.md');head(main,'Continue with evidence');
+  link(main,'Next: reconcile a mixed AI budget →','#portfolio','action');
   link(main,'Run the attempt ledger lab →','#economics/E02','action');
   const more=box(main,'list');
   for(const [title,to] of [['Governance: assign ownership','#security/S07'],['Quality: compare candidate regressions','#quality/Q06'],['Local: test capacity under load','#local/L05']])link(more,title,to);
-  ref(more,'Microsoft AI Skills Navigator · Tokenomics and FinOps Concepts · 13 resources',navigatorPlaylist);
+  ref(more,'Microsoft AI Skills Navigator · Tokenomics and FinOps Concepts · 13 listed, 12 visible at review',navigatorPlaylist);
   ref(more,'Microsoft Learn · Optimize costs','https://learn.microsoft.com/azure/foundry/concepts/optimize-costs');
 }
 
@@ -228,6 +231,7 @@ function trackPage(id,t) {
     ['Shared capacity review · 20 min','Estimate monthly device, support and standby cost. Divide by timely reconciliations, not installed seats. Repeat after losing a worker. Reject cheaper placement if the site cannot recover before close.','case/clearing']
   ][i];
   head(lab,title);p(lab,task);link(lab,'Open exercise →','#'+next,'action');
+  link(main,'Monthly AI spend review · 35 min','#portfolio');
   choices(main,t.id);head(main,'Advanced practice');notebooks(main,t.id);
   if(id==='quality'){link(main,'Foundry dataset evaluation','#portal');link(box(main,'row'),'Advanced recovery runbooks','recovery.md');}
   const callout=box(main,'callout');label(callout,'Ignite 2026 · announcement, not entitlement');p(callout,t.ignite);ref(callout,'Book of News',t.source);
@@ -269,7 +273,7 @@ function facilitate(){
 function faq(){intro('Help / Local first','Frequently asked questions','The browser is a guide. Commands run separately in your terminal.');
   for(const [q,a] of [['No Azure subscription or GPU?','All assessed activities use synthetic fixtures. A site tabletop does not demonstrate hardware performance, access enforcement or disconnected readiness.'],['Why does the example say HOLD?','It contains deliberate failures. Check the individual case and the rule that fired. Fix the cause, not the threshold.'],['Why are there two different model paths?','The connected-model prompt-agent path and native knowledge path have different constraints. Do not assume all controls compose. Use the Security configuration check.'],['What gets saved?','Only lesson completion IDs in this browser when storage permits. File URLs may have separate storage. Use a downloaded worksheet for durable evidence. External references open only by choice.'],['How do I reset?','Use Reset below to clear this edition’s completion IDs only. Remove any downloaded worksheets separately.'],['The terminal cannot find the script','Open the folder containing index.html. Check Python version and the current working directory. Use the supplied files together, not an isolated script.']])fold(main,q,a);
   const reset=el(main,'button','Reset progress');reset.onclick=()=>{done.clear();try{localStorage.removeItem(store);}catch{persistent=false;}reset.textContent='Progress cleared';};}
-const pages={finops,capstone,portal,calibrate,hub,workshop:library,bank,plan,guide,ignite,facilitate,faq};
+const pages={portfolio:portfolioReview,finops,capstone,portal,calibrate,hub,workshop:library,bank,plan,guide,ignite,facilitate,faq};
 function render(scroll=true){
   const [id,code]=location.hash.slice(1).split('/');main.replaceChildren();
   const t=Object.hasOwn(routes,id)?routes[id]:null;

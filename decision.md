@@ -35,6 +35,20 @@ Before the run, freeze a candidate, baseline, input manifest, judge, score ancho
 4. **Operations:** compare desk-specific latency, review queue, unit cost and fallback receipts. If the candidate fails, identify whether the previous version still meets current controls. Use manual review if neither qualifies.
 5. **Reopening:** name the defect owner, fix version and independent reviewer. Repeat the failed example, adjacent boundary cases and a fresh holdout. Record any unresolved harm separately from the corrected run.
 
+## Monthly AI spend review
+
+Use one line per **economic charge**, not per report. Mark a duplicate view with its original charge ID. A usage export can be provisional even when it matches a prepaid invoice.
+
+|Period and cutoff|Desk and owner|Source and charge ID|Meter and units|Rate or fixed fee|Amount and currency|Final or provisional|
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+- Separate seat fees, consumed credits, prepaid amounts, overages and token meters. Record the allocation basis for shared charges. Reconcile allocated amounts to the invoice without counting the original pool again.
+- Baseline / close / low-demand forecasts; reserved but unposted amount; remaining budget; notification recipient; person authorized to defer optional work:
+- Eligible and active users; useful outcomes; proportion of cost in the largest desk; concentration explained by volume, case mix or retries:
+- Verified avoided fees and incremental cost in the same period; staff minutes returned separately; upstream evidence and reviewer:
+- Hold / optimize / continue / expand trial; critical vetoes; unresolved access or billing differences; next evidence date:
+
 ## Sign-off
 
 - Recommendation / rejected alternative and reason:

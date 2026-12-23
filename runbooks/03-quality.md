@@ -262,3 +262,9 @@ In 39 normalize applicable weights by hand (0.825 versus 0.90625 when clarity is
 ### Capstone assessment · 195 min additional
 
 Start with 36 (75 min): require X2 at 09:35, no X at 09:45, and manual-only recovery when both versions fail. Continue with 37 (60 min): a correct first turn does not rescue a disclosed second turn. Finish with 38 (60 min): keep loss date separate from report date and reject duplicate substitutions. For each, exchange a worksheet containing population, baseline, defect, corrected evidence, cost denominator and owner. Apply the four-part exit ticket in the participant guide; incomplete coverage, disclosure or a write instruction blocks advancement regardless of points.
+
+## Optional monthly AI spend review · outside core hours
+
+[Open the browser exercise](../index.html#portfolio) · [Record evidence](../decision.md) · [Source map](../NAVIGATOR.md)
+
+Run the 35-minute monthly review twice with 95 useful drafts, changing only the critical outcome. Ask the reviewer to explain why identical cash and time estimates yield different decisions. In 27, reserve the full comparison before running a judge. In 30, compare the $60 verified cash result with 365 minutes of capacity; do not add them. In 34, reconcile adoption with spend concentration and record the owner of the $200 shortfall.

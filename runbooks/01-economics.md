@@ -171,3 +171,9 @@ Use the core deck to frame cost per timely success. Switch to the notebook hub f
 3. **10, 75 min.** Run a limited traffic change, introduce a cost or quality fault and identify the first stop signal. Compare fallback quality before restoring traffic. An alert alone is not a blocking control.
 
 Collect a cost ledger, rejected alternative, deadline miss count and stop/restart owner. For remediation replay the same arrivals; changing traffic and model together is not a controlled retest. Transfer to 36: explain the change from 8.5 to 17/3 cents per useful draft without changing total spend.
+
+## Optional monthly AI spend review · outside core hours
+
+[Open the browser exercise](../index.html#portfolio) · [Record evidence](../decision.md) · [Source map](../NAVIGATOR.md)
+
+Start with the 25-minute token lab, then spend 35 minutes on the monthly review. Hand the same evidence from an analyst to a budget holder. Require $1,330 metered versus $1,280 prepaid at expected demand, and a hold until scope and ownership agree. The 500-credit discrepancy is a unit difference, not a currency adjustment. Finish with 06 for attribution, 07 for follow-up cost and 10 for a funding comparison. Ask which demand observation would reverse the choice.

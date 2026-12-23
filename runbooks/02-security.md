@@ -201,3 +201,9 @@ After the core deck, assign platform reviewer, data owner and auditor. Draw one 
 3. **15, 60 min.** Reconcile all expected requests to the decision log. Remove a record. An apparently clean subset is not an audit. Restore the evidence and repeat before allowing the simulated trial.
 
 Collect a service decision, denial trace, change rationale and complete replay. If a table treats the model as an enforcement point, return to 12. Optional transfer: compare both violation directions in 41; a system that refuses every request is not a successful service.
+
+## Optional monthly AI spend review · outside core hours
+
+[Open the browser exercise](../index.html#portfolio) · [Record evidence](../decision.md) · [Source map](../NAVIGATOR.md)
+
+Use the 35-minute monthly review. Keep the sponsor missing while correcting the cutoff. The cost reconciliation must not unlock expansion. Compare the ownership record in 11 with the current reader decision in 12. Remove a tool assignment after approval and ask for evidence of a denied call, not an inventory screenshot. The selector combines sponsor and authorization for brevity; review them separately in the handoff.

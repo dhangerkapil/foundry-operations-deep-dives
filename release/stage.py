@@ -24,7 +24,7 @@ LESSONS = tuple(f"{i:02}-{name}" for i, name in enumerate(TRACKS, 1))
 
 # These lists are the boundary. Never walk the working tree or copy a directory.
 HUB = {
-    "index.html", "hub.css", "hub.js", "guidance.js", "guide-data.js", "pathways.js", "init.js", "board.js", "calibrate.js",
+    "index.html", "hub.css", "hub.js", "portfolio.js", "NAVIGATOR.md", "guidance.js", "guide-data.js", "pathways.js", "init.js", "board.js", "calibrate.js",
     "capstone.js", "panel.js", "portal.js", "scenarios.js",
     "README.md", "SOURCES.md", "decision.md", "recovery.md", "cases.json",
     *(f"tracks/{track}.js" for track in TRACKS),

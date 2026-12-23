@@ -191,6 +191,14 @@ class StagingTests(unittest.TestCase):
                 self.assertEqual(files['guidance.js'], source['guidance.js'])
                 self.assertIn(b'src="guidance.js"', files['index.html'])
                 self.assertIn('SOURCES.md', files)
+                self.assertEqual(files['NAVIGATOR.md'], source['NAVIGATOR.md'])
+                self.assertIn(b'src="portfolio.js"', files['index.html'])
+                for path in stage.ADVANCED & files.keys():
+                    if path[10:12] in ('06','07','10','11','19','27','30','34'):
+                        cells = json.loads(files[path])['cells']
+                        extension = next(i for i, cell in enumerate(cells) if cell['cell_type'] == 'markdown'
+                                         and ''.join(cell['source']).startswith('## Extension'))
+                        self.assertTrue(any(c['cell_type'] == 'code' for c in cells[extension+1:]), path)
                 self.assertEqual(files['guide-data.js'], stage.guide_data(files['README.md']))
                 guide = files['README.md'].split(b'## Technical field guide', 1)[1]
                 for name in stage.ADVANCED:

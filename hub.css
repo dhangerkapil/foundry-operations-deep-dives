@@ -5,6 +5,7 @@
 fieldset.card{min-width:0;margin:20px 0;padding:16px}input[type=radio]{width:auto;accent-color:var(--teal)}fieldset label{padding:8px 20px;cursor:pointer;background:#edf3ee;border-radius:10px}fieldset legend{font-weight:650;max-width:100%}
 select{font:inherit;color:var(--ink);padding:9px;border:1px solid #71918a;background:white;border-radius:7px;margin-top:10px;max-width:100%}
 .slip .row a{color:var(--teal)}fieldset label{display:inline-block;margin:4px}
+.portfolioControls select{display:block;width:100%;margin-bottom:12px}
 :root{--ink:#262337;--teal:#624391;--dark:#352753;--mint:#f6efff;--line:#e4dfe9;background:#fffcf9;font-family:'Segoe UI',system-ui,sans-serif}
 main{width:min(1060px,90%)}header{padding-block:13px}header nav{gap:10px 20px}footer .row{justify-content:flex-start;margin-bottom:12px}
 .hero,.playlistIntro{position:relative;isolation:isolate;overflow:hidden;display:block;padding:clamp(24px,5vw,56px);border-radius:28px;color:var(--ink);background:linear-gradient(110deg,#ffebdc,#f6ecfb 64%,#e2ecff)}

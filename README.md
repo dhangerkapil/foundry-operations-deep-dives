@@ -8,6 +8,21 @@ Explore Microsoft Foundry cost optimization, security and governance, evaluation
 
 [Tokenomics and FinOps](https://dhangerkapil.github.io/foundry-operations-deep-dives/#finops) · 25 minutes outside the core. Forecast a research desk’s usage, stress the budget, compare business value and allocate costs. No account needed. Use the role filters to find a playlist, then follow its core labs in order. Case studies provide worked comparisons rather than learner scores.
 
+## From consumption to an investment decision
+
+[Run the monthly review](index.html#portfolio) after the token lab. The two browser sessions take one hour together. The [research map](NAVIGATOR.md) pairs the Microsoft playlist with this kit and flags unavailable material. This independent workshop does not require signing in to Navigator.
+
+| Role | Practice route (12 is a core companion) | Decision evidence |
+|---|---|---|
+| Analyst | [07 · context and rework](notebooks/07-routing-quality.ipynb) | A like-for-like comparison that counts follow-up work and checks amendments |
+| FinOps analyst | [06 · attribution](notebooks/06-token-attribution.ipynb) → [10 · funding](notebooks/10-budget-canary.ipynb) | A reconciled bill, the break-even volume and the excess charge in a surge |
+| Agent administrator | [11 · approval](notebooks/11-service-approval.ipynb) → [12 · permissions](notebooks/12-permission-aware-retrieval.ipynb) | Separate sponsor, registration and resource access decisions |
+| Site operator | [19 · continuity economics](notebooks/19-concurrency-placement.ipynb) | Cost per timely item, manual queue and evidence of a working spare |
+| Evaluator | [27 · evaluation budget](notebooks/27-judge-calibration.ipynb) → [30 · cash versus capacity](notebooks/30-release-gate.ipynb) | A paired manifest, hard veto and independently evidenced return |
+| Budget delegate | [34 · concentration](notebooks/34-drift-monitoring.ipynb) | Adoption and cost shares by desk, forecast assumptions and variance |
+
+The eight new 20-minute extensions in 06, 07, 10, 11, 19, 27, 30 and 34 (2 hours 40 minutes total) are optional, outside the published pathway times. Each has an independent fixture. The monthly review combines the decisions, not the numerical results. Use the [worksheet](decision.md) for a dated recommendation.
+
 ## Run locally
 
 Open [index.html](index.html) in a browser (not VS Code text preview). Choose **Case studies** for 16 independent 20-minute industry cases. Nine explicitly cover capital markets, including trade surveillance, post-trade breaks, overnight research, data licensing, deal-team barriers, corporate actions, collateral, trading-floor notes and clearing continuity. Each case has three options to compare and a transfer exercise; no Python or banking prerequisite. Clinic selections are not saved. Case studies are separate from the 15 core hours. The full Python benchmark uses fictional Meridian Bank disputes. For that benchmark start with [Review four AI responses](index.html#calibrate) before any scored replay, tests or answer keys. Record four independent votes on paper before revealing the comparison; save them for Q04. Then choose **Setup**. Keep this folder together. No build, server, account, telemetry or paid resource required. External links are optional. Use only synthetic records. The hub is an original, offline companion, not Microsoft certification or a live Foundry tenant.

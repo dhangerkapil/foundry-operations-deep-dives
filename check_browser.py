@@ -65,6 +65,53 @@ with sync_playwright() as driver:
         page.get_by_role('button', name='Restore baseline').click()
         page.get_by_label('Drafts per month').fill('20000')
         assert 'budget exceeded' in result.inner_text()
+        page.get_by_label('Correct and timely').fill('80')
+        page.locator('a[href="decision.md"]').click()
+        page.go_back()
+        page.wait_for_function('''() => {
+            const fields = document.querySelectorAll('main input');
+            const text = document.querySelector('[aria-live]')?.innerText || '';
+            return fields.length===6 && text.includes(fields[0].value==='20000'?'$2,924.40':'$1,612.20') &&
+                text.includes('budget exceeded')===(fields[0].value==='20000') &&
+                text.includes('below 90% quality floor')===(fields[3].value==='80');
+        }''')
+        page.locator('a[href="#portfolio"]').click()
+        assert [name[:2] for name in page.locator('.list a[href$=".ipynb"]').evaluate_all('nodes=>nodes.map(a=>a.pathname.split("/").pop())')] == ['06','07','10','11','19','27','30','34']
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        controls = page.locator('.portfolioControls select')
+        plan, verdict = page.locator('[aria-live]').all()
+        assert '$1330' in plan.inner_text() and 'cutoffs differ' in verdict.inner_text()
+        controls.nth(1).select_option('block')
+        assert '$1280' in plan.inner_text() and 'Provisional' in plan.inner_text()
+        controls.nth(2).select_option('same')
+        assert 'missing sponsor' in verdict.inner_text()
+        controls.nth(3).select_option('owner')
+        assert 'Eligible' in verdict.inner_text()
+        controls.nth(0).select_option('18000')
+        assert '$1680' in plan.inner_text() and 'budget exceeded' in verdict.inner_text()
+        controls.nth(0).select_option('9000')
+        controls.nth(4).select_option('bad')
+        assert 'critical disclosure' in verdict.inner_text()
+        with page.expect_popup() as opened:
+            page.locator('a[href="decision.md"]').click()
+        opened.value.wait_for_load_state()
+        assert 'Monthly AI spend review' in opened.value.locator('body').inner_text()
+        opened.value.close()
+        assert page.url.endswith('#portfolio') and 'critical disclosure' in verdict.inner_text()
+        page.locator('a[href="NAVIGATOR.md"]').click()
+        page.go_back()
+        page.wait_for_function('''() => {
+            const s = document.querySelectorAll('.portfolioControls select');
+            const [cost, verdict] = document.querySelectorAll('[aria-live]');
+            return s.length===5 && cost.innerText.includes(s[1].value==='block'?'$1280':'$1330') &&
+                verdict.innerText.includes('critical disclosure')===(s[4].value==='bad') &&
+                verdict.innerText.includes('missing sponsor')===(s[3].value==='none') &&
+                verdict.innerText.includes('cutoffs differ')===(s[2].value==='old');
+        }''')
+        controls.nth(4).select_option('low')
+        assert 'below quality floor' in verdict.inner_text()
+        page.get_by_role('button', name='Restore starting assumptions').click()
+        assert 'cutoffs differ' in verdict.inner_text()
         page.goto(url+'#workshop')
         page.locator('a[href^="#case/"]').first.wait_for()
         routes = page.locator('a[href^="#case/"]').evaluate_all('links => links.map(a => a.hash)')

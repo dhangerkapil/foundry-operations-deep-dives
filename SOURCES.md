@@ -37,6 +37,16 @@ Public announcement texts reviewed from the Ignite archive; links to original se
 - [Safety rubrics (preview)](https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/safety-rubric-evaluators): 41 separates forbidden disclosures from failure to assist. [Task-level rubrics (preview)](https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/task-level-rubric-evaluator): 42 requires complete annotations as a stricter local rule.
 - [SDK evaluation samples](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples/evaluations) are further reading, not included dependencies. Recheck supported regions, versions, preview conditions, authorization and billing before a separate service trial.
 
+## Research to practice
+
+See the [item-level source map](NAVIGATOR.md). The browser review and notebook extensions apply the following concepts to independently invented numbers. They do not implement a portal or provide licensing advice.
+
+- [Plan consumption](https://learn.microsoft.com/en-us/training/modules/understand-economics-usage-based-ai/5-ways-to-pay): compare demand uncertainty with commitment risk. The block in notebook 10 is an invented contract.
+- [Control spending](https://learn.microsoft.com/en-us/training/modules/control-usage-based-ai-consumption-spending/3-set-limits-alerts): distinguish alerts, per-user limits and policy-level limits from an application reservation.
+- [Select a reporting source](https://learn.microsoft.com/en-us/training/modules/optimize-business-value-usage-based-ai/2-find-data-question): reconcile time, scope and finality before declaring a discrepancy.
+- [Evaluate value](https://learn.microsoft.com/en-us/training/modules/optimize-business-value-usage-based-ai/3-connect-credits-value): cash and staff capacity need separate evidence.
+- [Forecast and oversee](https://learn.microsoft.com/en-us/training/modules/analyze-ai-spend-value-agent-365-business-analytics/5-forecast-spend-oversee-budget): notebook 34 uses a simple linear projection plus a closing event, **not** the service forecast algorithm.
+
 ## Further learning · usage and value
 
 [AI Skills Navigator](https://aiskillsnavigator.microsoft.com/en-us) and Microsoft’s [Tokenomics and FinOps Concepts playlist](https://aiskillsnavigator.microsoft.com/en-us/playlists/precreated/precreatedplaylist-ff0ee36feb59e98babf17c9e9df8217c77d92340c1b31557311bbdb51cbe28b4) cover planning, consumption controls, role-specific cost management and agent governance. The desk exercise uses original synthetic assumptions, not published prices. Copilot, Copilot Studio and Foundry are distinct billing contexts.
