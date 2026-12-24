@@ -266,6 +266,11 @@ class InputTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "presentation"):
             check_content("slides/02-security.pptx", b"not a presentation")
 
+    def test_download_name_does_not_require_a_packaged_source(self):
+        check_links({'capstone.js': b"a.href=url; a.download = 'brief.md'"})
+        with self.assertRaises(ValueError):
+            check_links({'capstone.js': b"a.href='missing.md'; a.download='brief.md'"})
+
     def test_absolute_escaping_and_wrong_case_links_fail(self):
         for target in ("/hub.js", "//example.test/hub.js", "../hub.js",
                        "%2e%2e/hub.js", "Hub.js", "missing.js"):

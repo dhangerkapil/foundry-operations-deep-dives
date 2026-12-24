@@ -15,7 +15,7 @@ The routes stand alone. Add 15 minutes for readiness and schedule breaks outside
 ## Readiness checklist
 
 1. Extract the full package. Open [index.html](../index.html) locally. Run commands beside it with Python 3.11+ and assertions enabled. Use a disposable copy for learner edits. No network, identity service, credentials, tenant or installation is needed for replay. Keep every exercise in the mock.
-2. Run the checks below privately on an untouched copy. Expect tests to pass and an `ok` summary with 16 code cells, three solution checks passed and three learner exercises pending. A pending stub is normal. Stop for failed tests, a failed solution or a lint error.
+2. Run the checks below privately on an untouched copy. Expect tests to pass and an `ok` summary with 23 code cells, 4 worked checks passed and 4 learner exercises pending. A pending stub is normal. Stop for failed tests, a failed solution or a lint error.
 3. Before any learner tests, replays or keys for the banking benchmark, have each person use [Review four AI responses](../index.html#calibrate). Keep four independent paper votes with reasons for Q04. Count the opening panel once in Quality calibration. If anyone saw the key, mark that review as practice.
 4. Assign a service owner to describe the permitted purpose, an operator to run a request and a risk reviewer to predict the final decision. Swap operator and reviewer after one replay. Supply a [decision worksheet](../decision.md) and separate paper for the audit trail. Keep these answers off the projector until each prediction is written.
 
@@ -27,7 +27,7 @@ python -B -m markets.run_notebooks 02-security.ipynb
 
 ## Capital markets lab · 50 minutes
 
-Open `notebooks/02-security.ipynb` with the local Python kernel. Run in order. Edit a learner function, run its check and compare with the worked cell. Slides 5, 7 and 8 show the solutions. Collect predictions before projecting the cases or solutions. Without a notebook editor, write the predictions on paper. Use the runner for the summary and this command to show the results after the group has committed.
+Open `notebooks/02-security.ipynb` with the local Python kernel. Run in order. Edit a learner function, run its check and compare with the worked cell. Slides 5, 7 and 9 show the solutions. Slide 8 rehearses a check that misses a case. Collect predictions before projecting the cases or solutions. Without a notebook editor, write the predictions on paper. Use the runner for the summary and this command to show the results after the group has committed.
 
 ```powershell
 python -B -c "from markets.run_notebooks import execute; execute('02-security.ipynb', quiet=False)"
@@ -37,10 +37,28 @@ python -B -c "from markets.run_notebooks import execute; execute('02-security.ip
 | --- | --- | --- |
 | 00–05 | 1–3 | Find the six directory entries. Who requested the data, which service carried the request and where can the result go? Draw gateway, downstream tool and ledger. |
 | 05–20 | 4–5 | Decide the three market data requests, do exercise 1 and examine the fresh read, cache hit and denial receipts. Ask who supplied the timestamp. |
-| 20–32 | 6–7 | Try the three draft requests and exercise 2. Require the deal in the returned draft to match the deal authorized. Test a deal with no draft. |
-| 32–40 | 8 | Predict the three values in exercise 3 before running the supplied negative control. Match both decisions by request ID. |
-| 40–45 | 9 | Replay the quote twice, then change desks in the notebook scenario. The next request must stop at the gateway despite the earlier hit. |
-| 45–50 | 10–11 | Exchange the receipts with a partner. Name the identity, network and policy evidence still needed for a trial. Check the inventory question in S07. |
+| 20–32 | 6–8 | Try the three draft requests and exercise 2. Require the deal in the returned draft to match the deal authorized. Test a deal with no draft. Give exercise 2 four minutes, then run the three-minute rehearsal loop below as the debrief. |
+| 32–40 | 9 | Predict the three values in exercise 3 before running the supplied negative control. Match both decisions by request ID. |
+| 40–45 | 10 | Replay the quote twice, then change desks in the notebook scenario. The next request must stop at the gateway despite the earlier hit. |
+| 45–50 | 11–12 | Exchange the receipts with a partner. Name the identity, network and policy evidence still needed for a trial. Check the inventory question in S07. |
+
+### Rehearsal loop · slide 8 · 3 minutes inside 20–32
+
+Use this as the structured debrief for the exercise. It replaces the free-form debrief, so the segment keeps its time. Predict on paper first, break one function on purpose, repair it and prove the repair.
+
+| Moment | Learner move | Evidence to see |
+| --- | --- | --- |
+| Predict | banker.m is verified and currently named on DEAL-7, but this request relies on an earlier session. ALLOW or DENY? | DENY: the exercise forbids reliance on an earlier session. Use banker.m, not banker.x: banker.x left DEAL-7 and is denied for membership whatever the session test does. |
+| Break | One pair drops `not session_only`, then runs the scratch probe `my_barrier(True, ('DEAL-7',), 'DEAL-7', True)` (banker.m's record with `session_only=True`). | `Exercise 2: PASSED (4 checks)`, yet the probe returns `'ALLOW'`. The only supplied session-only case has no current deal, so it is denied for another reason. |
+| Repair | Restore `verified and not session_only and deal in current_deals`. | The function now matches the exercise text. |
+| Verify | Rerun the same scratch probe `my_barrier(True, ('DEAL-7',), 'DEAL-7', True)`. | `'DENY'`. The same probe before and after the repair is the learner's own evidence; leave the check cell unchanged. |
+| Transfer | Add the missing case to the team test list. On slide 9, compare the two gateway ALLOW, downstream DENY trails by request ID and read each reason. | The DEAL-3 request has gateway reason `scoped read for current deal-team member` and downstream reason `no draft on file for DEAL-3`: permissions are right, the draft is missing. The allow-all control has gateway reason `MISCONFIGURED allow-all` and downstream reason `not a current named member of this deal team`: an authorization rule the gateway should have applied, so the gateway policy is wrong. Neither replays a session-only request, so the session case stays on the test list. |
+
+Rehearsal friction: a learner who drops the session test gets a green PASS. The supplied cases never pair a session-only claim with a held deal, so only the scratch-cell probe exposes it. Do not present PASS as proof of correctness.
+
+**Optional teach-back TB-S · 15 extra minutes.** In a working copy of notebook 02, find **Optional teach-back**. Predict (2 min), diagnose (4), repair and assert (6), then switch roles and defend the evidence (3). Match every receipt by ID. Substitute a duplicate for a denial and defend the hold. Keep an untouched copy for readiness checks. In the [browser clinic](../index.html#case/barrier), use **Stress test** after **Compare with worked example** during the existing eight-minute debrief. It is a separate fixture.
+
+**Board export (optional, outside the session clock).** Open the [decision board](../index.html#capstone) and use the Security card, which opens on `ownerless`. Change one selector at a time, then select **Download decision brief** to save `trial-decision.md`. Swap briefs with a partner and reproduce one result from the kit. The board is a synthetic replay: it records evidence, not approval.
 
 ### Instructor answers
 
@@ -57,7 +75,7 @@ Collect the request ID, layer, end user, service principal, role, resource, chan
 | Fresh permitted delayed read | Gateway ALLOW then downstream ALLOW. The downstream receipt has `FEED-SYN-D15` at `09:15:00`. | Missing provenance or unrelated request IDs |
 | Same request served from cache | One `gateway-cache` ALLOW with the same feed and time | A cached response loses its source or ignores current rights |
 | Service-only quote request or trader moved off the desk | One gateway DENY, no tool call | A response escapes or the ledger changes |
-| Gateway permits a prohibited draft in the test | Gateway ALLOW and downstream DENY | Either receipt is missing, content returns or writes exceed zero |
+| Gateway permits a prohibited draft in the test | Gateway ALLOW and downstream DENY with an authorization reason (`not a current named member of this deal team`). A downstream `no draft on file` reason after a correct scoped ALLOW is missing data, not a policy error. | Either receipt is missing, content returns or writes exceed zero |
 
 **Translate the mock to a review request.** Ask the identity owner for a verified end user, workload identity and current assignment. Ask Network to document allowed destinations and egress. Ask the gateway owner and tool owner for independent policy versions, a correlation field and proof that revocation takes effect before cached delivery. The exercise records open questions. No service configuration is inspected.
 

@@ -33,6 +33,19 @@ worked solution cell with assertions. Run as delivered, the stubs report
 "not attempted" and the worked solutions must pass, so the notebook runs clean
 top to bottom.
 
+## Optional teach-backs · 15 minutes each
+
+Open a working copy of 01–04. Search for **Optional teach-back**. Predict for two minutes, diagnose the planted failure for four, implement and check your repair for six, then explain it for three. These four challenges supplement the original 15. The untouched set leaves 19 learner cells pending. Run the readiness suite on the **original**, not the edited copy: it checks exact regeneration.
+
+| Notebook | Evidence | Reviewer challenge |
+| --- | --- | --- |
+| 01 · TB-E | Retry budget and time | Prove the next attempt cannot fit. |
+| 02 · TB-S | Denial receipts | Substitute a duplicate. Does counting rows catch it? |
+| 03 · TB-Q | Points and an action veto | Hold points fixed. Remove human review from one draft. |
+| 04 · TB-L | Recovery drill | Reject a claim assembled from incompatible builds. |
+
+If a check stops execution, read the mismatch, edit the learner function and rerun its definition **and** the check. Never edit expected values. To watch the demonstration instead, restore the stub and record the exercise as unattempted.
+
 ## Run
 
 From the repository root (Python 3.11+):

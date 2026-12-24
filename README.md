@@ -4,6 +4,23 @@
 
 Explore Microsoft Foundry cost optimization, security and governance, evaluation and reliability, and local inference through fictional financial services scenarios. Start with one of 16 short cases or follow a full workshop. All 44 notebooks run offline by default: 01–05 introduce the tools and 06–44 cover advanced topics.
 
+## Your first decision
+
+- **20 minutes, browser only:** [Handle a collateral call](index.html#case/margin). Identify the authoritative evidence, compare the proposed responses and explain what must change before sending a draft.
+- **Full Python workshop:** [Record four independent judgments](index.html#calibrate) before tests or worked examples, then [check your setup](index.html#guide). Run commands from the extracted folder containing `test_quality.py`. Zero tests is not a pass. Use a separate working copy.
+- **End of a track:** give a colleague one command and your stop condition, not the expected answer. [Chair the decision board](index.html#capstone) to create a replayable brief. The board is an extra 20 minutes once across tracks, not four separate assignments.
+
+### Try a change that reverses the decision
+
+After **Compare with worked example**, use **Stress test** in the final eight minutes of these clinics. Change one field, predict the outcome of the second change, then record the control that matters. Use the same scenario again with a colleague, not real data.
+
+| Desk | First experiment | Test the limit |
+| --- | --- | --- |
+| [Surveillance](index.html#case/surveillance) | Add $3 of retry spend, then $4. | Restore the budget but miss one priority escalation. |
+| [Deal team](index.html#case/barrier) | Remove current membership while retaining the conversation. | Restore membership but remove the audit service. |
+| [Collateral](index.html#case/margin) | Increase eligible collateral through the zero-call boundary. | Revoke access. Explain why withholding is different from reporting zero. |
+| [Clearing](index.html#case/clearing) | Compare four and six tested slots. | Give the site eight slots but fail rollback. Name the manual fallback. |
+
 ## Start with a browser lab
 
 [Tokenomics and FinOps](https://dhangerkapil.github.io/foundry-operations-deep-dives/#finops) · 25 minutes outside the core. Forecast a research desk’s usage, stress the budget, compare business value and allocate costs. No account needed. Use the role filters to find a playlist, then follow its core labs in order. Case studies provide worked comparisons rather than learner scores.
@@ -54,7 +71,7 @@ Allow 15 minutes for readiness and add breaks. Use [decision.md](decision.md) fo
 
 **Q+ (45 min extra):** Open Quality → Foundry dataset evaluation. Run `python -B evaluation_data.py candidate` and repeat with `corrected` for paired, synthetic JSONL. The portal portion requires separate authorization and is not needed for scoring.
 
-**Decision board (20 min extra):** select Try the decision board on the Hub. Reproduce each result in the terminal; use `python -B build_board.py` to refresh after reviewed fixture changes. Each selector concerns a separate evidence stream, not proof that the selected runtime configurations compose.
+**Decision board (20 min extra):** select **Decision board** on the Hub. Choose **Download decision brief** before and after changing the proposals. Compare the two local Markdown files. A cheaper bill can mean higher cost per useful case. A ready site cannot meet a device-only requirement. Keep the offline physical device fixed. Selections survive lesson navigation, not reload. Follow the [handoff checklist](decision.md) and reproduce each result in the terminal. Maintainers: use `python -B build_board.py` to refresh after reviewed fixture changes. Each selector concerns a separate evidence stream, not proof that the selected runtime configurations compose.
 
 For optional exports, use `python -B evaluation_data.py candidate --output candidate.jsonl` and repeat with `corrected` and a different new filename in approved local scratch space. This avoids Windows shell redirection encoding differences and refuses to overwrite. Remove the two exports after use.
 
@@ -64,7 +81,7 @@ Keep the paid switches in 05 and 29 off. For optional model calls only: a separa
 
 ## Capital markets lab route
 
-Open [the notebook guide](markets/README.md) for 15 exercises across nine cases. Start with [economics](notebooks/01-economics.ipynb), [security](notebooks/02-security.ipynb), [quality](notebooks/03-quality.ipynb) or [placement](notebooks/04-local.ipynb). Use the [instructor guide](live/README.md) before [optional inference](notebooks/05-foundry.ipynb).
+Open [the notebook guide](markets/README.md) for 15 original exercises across nine cases plus four optional 15-minute teach-backs (19 exercises total). Find **Optional teach-back** at the end of notebooks 01–04. Test retry limits, denial receipts, a perfect rubric score with a prohibited action, or recovery evidence from one drill. Each adds time outside the published core. Start with [economics](notebooks/01-economics.ipynb), [security](notebooks/02-security.ipynb), [quality](notebooks/03-quality.ipynb) or [placement](notebooks/04-local.ipynb). Use the [instructor guide](live/README.md) before [optional inference](notebooks/05-foundry.ipynb).
 
 
 ## Deep dives · Choose a route

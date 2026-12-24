@@ -81,13 +81,14 @@ function bestPractice(parent,[id,decision]) {
 function notebooks(parent, track) {
   const section=box(parent,'callout');
   head(section,'Orientation · Capital markets with Python');
-  p(section,'Keep the full package together. Open the notebook in VS Code with a Python kernel, run the worked controls, then complete the graded exercises.');
+  p(section,'Keep the full package together. Open the notebook in VS Code with a Python kernel, predict each result and edit the learner cell before reading its worked solution. A clean replay checks the examples, not your work.');
   const row=box(section,'row');
   ['economics','security','quality','local','foundry'].forEach((key,i)=>{
     if(!track || track===key || (track==='quality' && i===4)){
       const name=`0${i+1}-${key}.ipynb`;
       const item=box(row);
       link(item,i===4?'05 · Optional Azure rehearsal':name,`notebooks/${name}`).download=name;
+      if(i<4)p(item,`Optional teach-back TB-${keys[i]} · 15 min · ${['Fit retries before close','Prove a denial from receipts','Challenge a perfect rubric score','Verify a single recovery drill'][i]}`);
       bestPractice(item,[name.slice(0,2)]);
     }
   });
@@ -133,12 +134,18 @@ function hub() {
   const hero=box(main,'hero'),left=box(hero);
   intro('Microsoft Foundry · Hands-on learning','Foundry Operations Deep Dives','Choose a playlist or try a short exercise in your browser. Use fictional financial data to make decisions about cost, access, quality and local deployment.',left);
   link(left,'Start the FinOps lab →','#finops','action');link(left,'Browse case studies','#workshop');
+  const start=box(main,'callout');
+  head(start,'Choose your first decision');
+  p(start,'Browser only · 20 min. A collateral call changes when access is revoked. Decide what the desk can send, then defend your choice.');
+  link(start,'Open the margin case →','#case/margin');
+  p(start,'Full Python workshop · 15 min setup before class. Review four responses before seeing answers or running tests. Then extract the kit and choose your playlist.');
+  link(start,'Start the blind review →','#calibrate');
   head(main,'Explore playlists by role');cards();
   head(main,'Practice in your browser');
   const examples=box(main,'list lessons');
   link(examples,'Run a monthly AI spend review · 35 min','#portfolio');
   for(const key of ['surveillance','barrier','margin','clearing'])link(examples,practice[key][1]+' · 20 min','#case/'+key);
-  link(examples,'Run a cross-team release review · 20 min','#capstone');
+  link(examples,'Decision board · Compare proposals and download a decision brief · 20 min','#capstone');
   notebooks(main);
   head(main,'More learning from Microsoft');link(box(main,'row'),'Compare this curriculum with the Microsoft playlist','NAVIGATOR.md');ref(main,'AI Skills Navigator','https://aiskillsnavigator.microsoft.com/en-us');
 }
@@ -196,9 +203,12 @@ function guide() {
   intro('T0 / Foundations','Check your workspace','Allow 15 minutes before class. Work in pairs: operator and independent reviewer. Switch after the first replay. No account, network or package installation is needed for the core.');
   link(main,'Banking benchmark: review sample AI responses →','#calibrate','action');
   p(main,'Only for the banking benchmark: write down your decisions for Q04 before revealing the comparison. If you have already seen the scores, use the panel only for practice.');
+  const downloads=document.querySelector('header nav a:not([href^="#"])');
+  if(downloads)link(main,'Get the complete kit from Downloads →',downloads.href);
+  p(main,'Use the extracted folder containing index.html, cases.json and the notebooks folder. Copy decision.md for each lab.');
   list(main,['Open this folder in VS Code. Use a terminal at the same level as index.html. Confirm Python 3.11 or newer. On Windows, substitute py -3 for python if necessary.','Run the checks below. Stop if tests fail. Check your working directory and keep the supplied files together.','Read the three synthetic notes. Use only their case IDs in your record. No customer inputs, credentials or live transactions.','Choose a track. Read the expected gate first, run the commands, then change one assumption and compare. Record a hold when evidence is missing.']);
   el(main,'pre','python --version\npython -B -m unittest discover');
-  p(main,'Expect passing unit tests. Compare your written votes with the judge during Q04.');
+  p(main,'Expect a nonzero test count and OK. If you see zero tests, open the extracted folder containing test_quality.py and repeat. Compare your written votes with the judge during Q04.');
   link(main,'Read the banking case file','#bank'); head(main,'Find a lab');
   const input=el(main,'input');input.type='search';input.placeholder='Search tracks, steps or evidence…';input.setAttribute('aria-label','Search labs');
   const results=box(main,'list');
@@ -218,6 +228,8 @@ function trackPage(id,t) {
   intro(`Playlist · ${minutes(t)/60} hr · ${t.labs.length} core labs · Intermediate`,t.title,outcomes[i],top);
   p(top,'For '+t.audience);link(top,'Start playlist →',id==='quality'?'#calibrate':`#${id}/${t.labs[0].code}`,'action');
   link(top,'Set up Python','#guide');
+  p(top,'For a blind benchmark, review the four responses before any replay or test.');
+  if(id!=='quality')link(top,'Review four responses first →','#calibrate');
   head(main,'Core labs');p(main,t.goal);fold(main,'What you need',t.prereq);
   if(id==='quality'){p(main,'Begin with a human review of four sample responses. Keep your decisions for the judge comparison in Q04.');link(main,'Review sample responses','#calibrate');}
   const nav=box(main,'list lessons');t.labs.forEach(l=>lessonLink(nav,id,l));
@@ -232,6 +244,7 @@ function trackPage(id,t) {
   ][i];
   head(lab,title);p(lab,task);link(lab,'Open exercise →','#'+next,'action');
   link(main,'Monthly AI spend review · 35 min','#portfolio');
+  link(main,'Decision board · Download a trial brief · 20 min','#capstone');
   choices(main,t.id);head(main,'Advanced practice');notebooks(main,t.id);
   if(id==='quality'){link(main,'Foundry dataset evaluation','#portal');link(box(main,'row'),'Advanced recovery runbooks','recovery.md');}
   const callout=box(main,'callout');label(callout,'Ignite 2026 · announcement, not entitlement');p(callout,t.ignite);ref(callout,'Book of News',t.source);
@@ -250,6 +263,12 @@ function lesson(id,t,index){
   bestPractice(a,lessonAdvice[l.code]);
   fold(a,'Facilitator runbook & cleanup','Ask the reviewer to reproduce the result without reading the solution. If output differs, compare the case ID, input variant and unit before scoring. Re-run the unchanged baseline from the project root. Use a fresh copy for edits. Remove temporary copies; no cloud resources are created by the replay.');
   head(a,'References');const refs=el(a,'ul'); l.refs.forEach(([name,url])=>ref(el(refs,'li'),name,url));
+  if(index===t.labs.length-1){
+    const handoff=box(a,'callout');
+    head(handoff,'Can a colleague reproduce your decision?');
+    p(handoff,'Name one result that would change your recommendation. Give a colleague the command, not the answer. On the decision board, compare the opening and revised cases and save the evidence.');
+    link(handoff,'Open the decision board · 20 min extra →','#capstone','action');
+  }
   const row=box(a,'row pager');
   link(row,index?'← Previous':'← Overview',index?`#${id}/${t.labs[index-1].code}`:'#'+id);
   const button=el(row,'button',done.has(l.code)?'✓ Completed · undo':'Mark complete');

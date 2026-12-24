@@ -16,7 +16,7 @@ Start anywhere. The pilot shares completion marks with the full route. Keep clin
 ## Before showing results
 
 1. Extract the complete workshop package. Open [index.html](../index.html) in a browser and work in the folder containing it. A clinic only needs the local browser. For Python work, use Python 3.11+ with assertions enabled. The standard library suffices offline. Leave accounts, model services and downloads out of class.
-2. Privately run the checks below on an untouched copy. Expect passing tests and an `ok` summary with 19 code cells, four worked checks passed and four learner exercises pending. A blank learner cell is expected. A failed solution stops the lab.
+2. Privately run the checks below on an untouched copy. Expect passing tests and an `ok` summary with 26 code cells, 5 worked checks passed and 5 learner exercises pending. A blank learner cell is expected. A failed solution stops the lab.
 3. For anyone taking the banking benchmark, open [Review four AI responses](../index.html#calibrate) **before** learner tests, replays or answer keys. Collect four independent paper votes and reasons for Q04 before revealing anything. Count that panel once in Quality calibration. If already exposed, mark the votes as practice.
 4. Give each table a [decision worksheet](../decision.md). Assign an operator, an independent reviewer and a budget owner. Have partners swap after the first replay. Ask for the unit, deadline and stop rule before each run. Keep the answer key off the shared display.
 
@@ -28,7 +28,7 @@ python -B -m markets.run_notebooks 01-economics.ipynb
 
 ## Capital markets lab · 60 minutes
 
-Open `notebooks/01-economics.ipynb` in a working copy with a local Python kernel. Follow the cells in order. Pause at each learner function, run the learner check, then uncover the solution. Slides 5 and 7 contain worked answers. Take predictions before projecting each case or its solution. Without Jupyter, use the runner above for verification and the following command to show the cell results after paper predictions.
+Open `notebooks/01-economics.ipynb` in a working copy with a local Python kernel. Follow the cells in order. Pause at each learner function, run the learner check, then uncover the solution. Slides 5 and 7 contain worked answers. Slide 8 rehearses one failure on purpose. Take predictions before projecting each case or its solution. Without Jupyter, use the runner above for verification and the following command to show the cell results after paper predictions.
 
 ```powershell
 python -B -c "from markets.run_notebooks import execute; execute('01-economics.ipynb', quiet=False)"
@@ -38,11 +38,29 @@ python -B -c "from markets.run_notebooks import execute; execute('01-economics.i
 | --- | --- | --- |
 | 00–05 | 1–3 | Set the deadline and mandatory controls before ranking by cost. Keep integer cents and inclusive limits. Require a human to act. |
 | 05–20 | 4–5 | Score 1,000 alerts. Only two-stage gets 20/20 priority escalations within 60 seconds **and** meets the ceiling. Work exercises 1–2. |
-| 20–35 | 6–7 | Reconcile 800 breaks by 16:00. Price a partly idle shift and ask if the passing option can absorb another retry. Work exercises 3–4. |
-| 35–43 | 8 | Require 600 cited digests by 06:00. The blend finishes at 05:58 for USD 70 + 65 + 15 = 150. Name the fallback owner. |
-| 43–53 | 9 | Predict the four control outcomes below. Show the apparently affordable large model and ask for the attempt log. |
-| 53–57 | 10 | Raise research checks from USD 15 to 16. The blend reaches 151, so HOLD. Restore 15 and reproduce the 150 boundary. |
-| 57–60 | 11–12 | Record one rejected option per case, who owns spend and what must be tested at peak. Use the final minute for the routing question in E01. |
+| 20–35 | 6–8 | Reconcile 800 breaks by 16:00. Price a partly idle shift and ask if the passing option can absorb another retry. Work exercises 3–4 for seven minutes, then run the three-minute rehearsal loop below as the debrief. |
+| 35–43 | 9 | Require 600 cited digests by 06:00. The blend finishes at 05:58 for USD 70 + 65 + 15 = 150. Name the fallback owner. |
+| 43–53 | 10 | Predict the four control outcomes below. Show the apparently affordable large model and ask for the attempt log. |
+| 53–57 | 11 | Raise research checks from USD 15 to 16. The blend reaches 151, so HOLD. Restore 15 and reproduce the 150 boundary. |
+| 57–60 | 12–13 | Record one rejected option per case, who owns spend and what must be tested at peak. Use the final minute for the routing question in E01. |
+
+### Rehearsal loop · slide 8 · 3 minutes inside 20–35
+
+Use this as the structured debrief for the exercise. It replaces the free-form debrief, so the segment keeps its time. Predict on paper first, break one function on purpose, repair it and prove the repair.
+
+| Moment | Learner move | Evidence to see |
+| --- | --- | --- |
+| Predict | Everyone writes the bill for a 7.25-hour reserved shift at 1,800 cents an hour. | 14,400 cents. Expect some to say 13,050. |
+| Break | One pair returns `round(rate_cents * hours)`. | The check stops: `(1800, 7.25)` expected 14400, got 13050. |
+| Repair | Bill every started hour: `rate_cents * ceil(hours)`. | Idle reserved time is still paid. |
+| Verify | Rerun the check, then worked solution 3. | `Exercise 3: PASSED (3 checks)`, and the solution matches `econ.reserved_cost`. |
+| Transfer | Write the billing rule and its owner on the worksheet. | The same table asks how many retries fit before 16:00 in exercise 4. |
+
+Rehearsal friction: a wrong answer raises `AssertionError` at the check and stops Run All, so later cells, including the worked solution, do not run. Read the mismatch aloud as evidence. To read ahead, reset the body to `return None`; the check then reports NOT ATTEMPTED and the notebook keeps running.
+
+**Optional teach-back TB-E · 15 extra minutes.** In a working copy of notebook 01, find **Optional teach-back**. Predict (2 min), diagnose (4), repair and assert (6), then switch roles and defend the evidence (3). Compare budget to remaining seconds. Does one more attempt fit? Keep an untouched copy for readiness checks. In the [browser clinic](../index.html#case/surveillance), use **Stress test** after **Compare with worked example** during the existing eight-minute debrief. It is a separate fixture.
+
+**Board export (optional, outside the session clock).** Open the [decision board](../index.html#capstone) and use the Economics card, which opens on `invented`. Change one selector at a time, then select **Download decision brief** to save `trial-decision.md`. Swap briefs with a partner and reproduce one result from the kit. The board is a synthetic replay: it records evidence, not approval.
 
 ### Instructor answers
 

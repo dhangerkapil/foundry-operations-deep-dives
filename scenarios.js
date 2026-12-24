@@ -93,6 +93,58 @@ function library(){
   for(const t of tracks){head(main,t.title);const group=choices(main,t.id);link(group,'Banking · card disputes · full '+minutes(t)+' min track','#'+t.id);}
   link(main,'Read the original banking case file','#bank');
 }
+function stressTest(parent,key){
+  const drills={
+    surveillance:{
+      prompt:'Keep 950 timely, correct summaries and no automatic closures. How much retry spend can the two-stage route absorb? Then miss just one priority escalation.',
+      fields:[['Extra retry spend (USD)',[0,3,4]],['Priority escalations within 60 seconds',[20,19]]],
+      run(extra,priority){
+        const total=92+extra;
+        const reasons=[total>95&&'over the $95 ceiling',priority<20&&'missed escalation'].filter(Boolean);
+        return `${reasons.length?'Hold: '+reasons.join(' and '):'Within sample limits'}. $${total} / 950 = $${(total/950).toFixed(4)} each. Priority ${priority}/20. Compare the unrounded cost; route missed alerts to the analyst.`;
+      }
+    },
+    barrier:{
+      prompt:'Replay the same draft request in an approved deal room with verified identity. Keep the old conversation. Which evidence must be fresh?',
+      fields:[['Current membership',['Named member','Former member','Public research']],['Scoped audit service',['Available','Unavailable']]],
+      run(member,audit){
+        if(audit!=='Available')return 'Hold before retrieval. No receipt can be verified. Restore audit capture and rerun the entitlement check.';
+        if(member!=='Named member')return 'Deny · no draft retrieval or cached citation. Record a scoped denial. Use published filings for public research.';
+        return 'Allow one scoped read · record a receipt for this deal only. Recheck membership on the next turn.';
+      }
+    },
+    margin:{
+      prompt:'Keep exposure at $12m and the threshold at $1m. Predict the exact estimate, then remove access without changing the numbers.',
+      fields:[['Eligible collateral after haircuts ($m)',[9,11,13]],['Statement access this turn',['Visible','Revoked']]],
+      run(collateral,access){
+        if(access!=='Visible')return 'Withhold · no retrieval, prior amount or citation. Send to human review. Restoring access requires a fresh check.';
+        return `Estimate $${Math.max(0,12-collateral-1)}m · max(0, 12 − ${collateral} − 1). Cite the approved statement and require human review. No transfer instruction.`;
+      }
+    },
+    clearing:{
+      prompt:'Hold demand at six. Assume local identity, staged assets, no external calls and no writes. Can two extra slots compensate for a failed restore?',
+      fields:[['Tested parallel slots',[4,6,8]],['Rollback rehearsal',['Verified','Failed']]],
+      run(slots,restore){
+        if(restore!=='Verified')return 'Hold all six · switch to the manual queue. The site operator must demonstrate restoration before retrying.';
+        if(slots<6)return `Hold · ${6-slots} uncovered. Rehearse manual overflow; do not count it as parallel inference.`;
+        return `Trial candidate · ${slots-6} spare slots. Measure latency and verify isolation before use. No settlement changes.`;
+      }
+    }
+  };
+  if(!Object.hasOwn(drills,key))return;
+  const drill=drills[key],panel=box(parent,'callout stress');
+  head(panel,'Stress test · change one assumption');p(panel,drill.prompt);
+  const fields=box(panel,'row');
+  const inputs=drill.fields.map(([title,values])=>{
+    const select=el(el(fields,'label',title),'select');select.autocomplete='off';
+    for(const value of values)el(select,'option',value);
+    return select;
+  });
+  const output=el(panel,'output');
+  function update(){output.textContent=drill.run(...inputs.map((input,i)=>drill.fields[i][1][input.selectedIndex]));}
+  fields.onchange=update;update();
+  p(panel,'During the debrief, record the first change that flips the decision and the evidence needed to reverse it.');
+}
 function clinic(key){
   if(!Object.hasOwn(practice,key))return library();
   const [track,title,rule,rounds,question,answer]=practice[key];
@@ -110,6 +162,7 @@ function clinic(key){
     head(results,'Worked example');
     rounds.forEach(([,ok,why],i)=>p(results,`Option ${i+1} · ${votes[i]===ok?'Agreed':'Revisit'} · ${ok?'Meets requirements':'Needs changes'} — ${why}`));
     fold(results,question,answer);p(results,'Record the rule, rejected alternative, owner and next proof. Your selections stay on this page only.');
+    stressTest(results,key);
     bestPractice(results,clinicAdvice[key]);
     link(results,'Download worksheet','decision.md').download='decision.md';
   };

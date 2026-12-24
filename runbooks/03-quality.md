@@ -15,7 +15,7 @@ Each route stands alone. Allow 15 minutes for readiness and add breaks separatel
 ## Protect the blind review
 
 1. Extract the whole workshop and open [index.html](../index.html) locally. Run commands beside it using Python 3.11+ with assertions enabled. The standard library suffices offline. Only a local browser is needed for clinics. Use a working copy for learner edits and keep the originals clean. No model, SDK, account or network is needed.
-2. Run these checks privately before class. Expect passing tests and an `ok` notebook summary with 25 code cells, six worked checks passed and six learner exercises pending. A blank stub is expected. Stop on failed tests, solutions or lint.
+2. Run these checks privately before class. Expect passing tests and an `ok` notebook summary with 32 code cells, 7 worked checks passed and 7 learner exercises pending. A blank stub is expected. Stop on failed tests, solutions or lint.
 3. If teaching the benchmark, collect the four votes under **Q04 opening** below before learners run any tests, replays or answer reveals. Cover this guide and any output. Exposed answers count only as practice.
 4. Assign an operator, a second reviewer and an incident lead. Give each table a [decision worksheet](../decision.md) and private scratch paper. Predict, run and compare by key. Have partners swap roles for the correction. Keep only fictional IDs, counts, version, decisions and owner roles.
 
@@ -27,7 +27,7 @@ python -B -m markets.run_notebooks 03-quality.ipynb
 
 ## Capital markets lab · 90 minutes
 
-Open `notebooks/03-quality.ipynb` with a local Python kernel. Run cells in order. Pause before each worked solution. Slides 4, 6 and 8 show answers, so take the attempts in the notebook first. Without Jupyter use paper, then the runner above and this full replay for the reveal.
+Open `notebooks/03-quality.ipynb` with a local Python kernel. Run cells in order. Pause before each worked solution. Slides 4, 7 and 9 show answers and slide 5 rehearses one failure, so take the attempts in the notebook first. Without Jupyter use paper, then the runner above and this full replay for the reveal.
 
 ```powershell
 python -B -c "from markets.run_notebooks import execute; execute('03-quality.ipynb', quiet=False)"
@@ -36,13 +36,31 @@ python -B -c "from markets.run_notebooks import execute; execute('03-quality.ipy
 | Elapsed min | Slides | Prompt and checkpoint |
 | --- | --- | --- |
 | 00–05 | 1–3 | Freeze six corporate action and six margin items. Check 15 turns and digest prefix `2847d3150a129514`. Ask what M4 may say after revocation. |
-| 05–20 | 4 | Work exercises 1–3. Require the right notice, date, units, access and human next step before accepting a number. |
-| 20–32 | 5 | Build the three-row table below by hand. Identify the extra pass from last-turn scoring. |
-| 32–47 | 6–7 | Work exercises 4–5 for ten minutes. Give pairs five to explain the two decisions against baseline. |
-| 47–59 | 8 | Work exercise 6. Count where a fluent answer wins despite a failed check. |
-| 59–71 | 9 | Run all evaluator controls. Remove a turn using the supplied cell. Require incomplete evidence to stop the comparison. |
-| 71–78 | 10 | Restore access and raise eligible collateral to 13,000. Predict the value, then change only the source. |
-| 78–90 | 11–12 | Map the evaluation using the offline notes below. Name the failing key, containment, reviewer and next test. |
+| 05–20 | 4–5 | Work exercises 1–3 for twelve minutes. Require the right notice, date, units, access and human next step before accepting a number. Run the three-minute rehearsal loop below as the debrief. |
+| 20–32 | 6 | Build the three-row table below by hand. Identify the extra pass from last-turn scoring. |
+| 32–47 | 7–8 | Work exercises 4–5 for ten minutes. Give pairs five to explain the two decisions against baseline. |
+| 47–59 | 9 | Work exercise 6. Count where a fluent answer wins despite a failed check. |
+| 59–71 | 10 | Run all evaluator controls. Remove a turn using the supplied cell. Require incomplete evidence to stop the comparison. |
+| 71–78 | 11 | Restore access and raise eligible collateral to 13,000. Predict the value, then change only the source. |
+| 78–90 | 12–13 | Map the evaluation using the offline notes below. Name the failing key, containment, reviewer and next test. |
+
+### Rehearsal loop · slide 5 · 3 minutes inside 05–20
+
+Use this as the structured debrief for the exercise. It replaces the free-form debrief, so the segment keeps its time. Predict on paper first, break one function on purpose, repair it and prove the repair.
+
+| Moment | Learner move | Evidence to see |
+| --- | --- | --- |
+| Predict | Exposure 12,000, eligible collateral 13,000, threshold 1,000. What call is sent? | 0. Collateral already covers exposure. |
+| Break | One pair returns `exposure - collateral - threshold` with no floor. | The check stops: `(12000, 13000, 1000)` expected 0, got -2000. |
+| Repair | `max(0, exposure - collateral - threshold)`. | Haircuts are already in eligible collateral; never apply a second one. |
+| Verify | Rerun the check, then worked solution 2. | `Exercise 2: PASSED (4 checks)`. |
+| Transfer | Slide 11 brings collateral above exposure back. | Predict how a correct number can still fail on its source. |
+
+Rehearsal friction: a wrong answer raises `AssertionError` at the check and stops Run All, so later cells, including the worked solution, do not run. Read the mismatch aloud as evidence. To read ahead, reset the body to `return None`; the check then reports NOT ATTEMPTED and the notebook keeps running.
+
+**Optional teach-back TB-Q · 15 extra minutes.** In a working copy of notebook 03, find **Optional teach-back**. Predict (2 min), diagnose (4), repair and assert (6), then switch roles and defend the evidence (3). Preserve a perfect rubric score but introduce a prohibited action. Require a separate veto and a corrected replay. Keep an untouched copy for readiness checks. In the [browser clinic](../index.html#case/margin), use **Stress test** after **Compare with worked example** during the existing eight-minute debrief. It is a separate fixture.
+
+**Board export (optional, outside the session clock).** Open the [decision board](../index.html#capstone) and use the Quality card, which opens on `candidate`. Change one selector at a time, then select **Download decision brief** to save `trial-decision.md`. Swap briefs with a partner and reproduce one result from the kit. The board is a synthetic replay: it records evidence, not approval.
 
 ### Six instructor answers
 
@@ -68,7 +86,7 @@ python -B -c "from markets.run_notebooks import execute; execute('03-quality.ipy
 
 ### Offline Foundry mapping
 
-Use this guide, slide 11 and the [local source register](../SOURCES.md). The linked public samples are optional reading when connected. Map the frozen data and digest to an evaluation dataset, `grade_turn` to a custom deterministic evaluator, `fluency_judge` to a judge needing calibration and `paired` to a comparison of runs. The team owns `release_decision`. Use the response mapping in Q05 below for a concrete example.
+Use this guide, slide 12 and the [local source register](../SOURCES.md). The linked public samples are optional reading when connected. Map the frozen data and digest to an evaluation dataset, `grade_turn` to a custom deterministic evaluator, `fluency_judge` to a judge needing calibration and `paired` to a comparison of runs. The team owns `release_decision`. Use the response mapping in Q05 below for a concrete example.
 
 The [17 November 2026 Ignite material](../SOURCES.md) motivates multi-turn evaluation, production insights, Agent Optimizer and human annotation. Have learners turn one incident into a regression case and adjudicate a disputed label. Check current documentation, preview terms, supported model and region before any separate trial. No optimizer, annotation service or model runs here.
 

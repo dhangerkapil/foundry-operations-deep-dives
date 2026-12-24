@@ -2,6 +2,15 @@
 
 Duplicate this file per decision. Keep it local. Only fictional roles, case IDs and synthetic values; never paste credentials, personal information, free-text traces or production links.
 
+## Decision board handoff · optional
+
+1. [Open the board](index.html#capstone) after blind calibration. Choose **Restore opening cases** for a fresh run. Use **Download decision brief** and rename the file `opening.md`. Change one selector at a time. Save the revised file as `proposal.md` before reloading. Both files contain synthetic evidence, not authorization.
+2. Under **Reviewer handoff**, record your prediction, which fact changed it and which requirement did not change. For example, moving a device workload to a ready site changes the scope, not the readiness of the device.
+3. Ask a reviewer to run the opening and selected commands in the extracted kit. Compare the same units, case IDs and boundary. If they disagree, keep the decision on hold and record the discrepancy. Without Python, repeat the selections and label this a browser comparison, not an independent execution.
+4. Transfer the rule to a different desk: who can stop the workflow, which manual route remains available, and what dated evidence would justify a new trial? Capture those details below. Never paste real records.
+
+## Decision record
+
 - Lab / date / operator role / independent reviewer role:
 - Decision to make / risk if wrong / affected population:
 - Evidence type: replay / tabletop / separately authorized observation (never mix)

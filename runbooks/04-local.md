@@ -15,7 +15,7 @@ Keep the routes independent. Add 15 minutes for readiness and schedule breaks se
 ## Ready the room
 
 1. Extract the full package. Open [index.html](../index.html) locally. Clinics need only the browser. For commands, work beside that file using Python 3.11+ with assertions enabled. The standard library suffices. No device lab, downloads, cluster, license acquisition, cloud account or network is needed.
-2. On a clean copy privately run the checks below. Expect passing tests and an `ok` summary with ten code cells, two worked checks passed and two learner exercises pending. Blank stubs are expected. Stop on a lint error, failed solution or failed test.
+2. On a clean copy privately run the checks below. Expect passing tests and an `ok` summary with 17 code cells, 3 worked checks passed and 3 learner exercises pending. Blank stubs are expected. Stop on a lint error, failed solution or failed test.
 3. For groups taking the banking benchmark, use [Review four AI responses](../index.html#calibrate) before any learner tests, replays or answer keys. Collect the four votes and reasons independently on paper for Q04. Count the panel once in Quality calibration. Label already exposed votes as practice.
 4. Assign an operator, a data owner and a second reviewer. Supply a [decision worksheet](../decision.md), paper and six session cards. Record the policy before disclosing the proposed host. Have the reviewer try a missed dependency, then swap roles.
 
@@ -27,7 +27,7 @@ python -B -m markets.run_notebooks 04-local.ipynb
 
 ## Capital markets lab · 40 minutes
 
-Open `notebooks/04-local.ipynb` in a working copy with a local Python kernel. Proceed in order and pause for predictions before running a case. Take attempts before projecting slides 4 and 6 or uncovering a worked cell. Without Jupyter, use paper for predictions, the runner for checks and the following command for the reveal.
+Open `notebooks/04-local.ipynb` in a working copy with a local Python kernel. Proceed in order and pause for predictions before running a case. Take attempts before projecting slides 4 and 6 or uncovering a worked cell. Slide 7 rehearses a check that misses a case. Without Jupyter, use paper for predictions, the runner for checks and the following command for the reveal.
 
 ```powershell
 python -B -c "from markets.run_notebooks import execute; execute('04-local.ipynb', quiet=False)"
@@ -37,10 +37,28 @@ python -B -c "from markets.run_notebooks import execute; execute('04-local.ipynb
 | --- | --- | --- |
 | 00–04 | 1–2 | Mark who can see the input, where processing occurs and whether content can move later. |
 | 04–14 | 3–4 | Give four minutes to classify three proposals for **already transcribed** handover notes. Allow six for exercise 1. Ask what happens after reconnection. |
-| 14–24 | 5–6 | Give four minutes to decide if the clearing team can work in isolation. Allow six for exercise 2. Ask how many people would wait. |
-| 24–32 | 7 | Check the four negatives below. Demand the missing evidence before accepting any latency figure. |
-| 32–37 | 8 | Change the model version and then remove rollback evidence. Ask who takes the queue and what restores eligibility. |
-| 37–40 | 9–10 | Record host, staged versions, restart, diagnostics, capacity, rollback owner and next proof. Check the announcement against the physical boundary. |
+| 14–24 | 5–7 | Give four minutes to decide if the clearing team can work in isolation. Allow four for exercise 2, then run the two-minute rehearsal loop below as the debrief. Ask how many people would wait. |
+| 24–32 | 8 | Check the four negatives below. Demand the missing evidence before accepting any latency figure. |
+| 32–37 | 9 | Change the model version and then remove rollback evidence. Ask who takes the queue and what restores eligibility. |
+| 37–40 | 10–11 | Record host, staged versions, restart, diagnostics, capacity, rollback owner and next proof. Check the announcement against the physical boundary. |
+
+### Rehearsal loop · slide 7 · 2 minutes inside 14–24
+
+Use this as the structured debrief for the exercise. It replaces the free-form debrief, so the segment keeps its time. Predict on paper first, break one function on purpose, repair it and prove the repair.
+
+| Moment | Learner move | Evidence to see |
+| --- | --- | --- |
+| Predict | Local identity, 6 of 6 slots, rollback tested, but sign-in calls a public endpoint. Which gaps? | `['identity']`. |
+| Break | One pair flags identity only when it is not local. | `Exercise 2: PASSED (4 checks)`. No supplied case pairs local identity with a public dependency. |
+| Repair | `if not identity_local or public_dependency: gaps.append('identity')`. | Keep the order identity, slots, rollback. |
+| Verify | In a scratch cell, `my_gaps(True, True, 6, 6, True)`. | `['identity']`. Leave the check cell unchanged. |
+| Transfer | Name who takes the clearing queue while the dependency is removed. | Carry the probe into the negative controls on slide 8. |
+
+Rehearsal friction: the green PASS hides the public-dependency gap. Only the scratch-cell probe exposes it. Do not present PASS as proof of correctness.
+
+**Optional teach-back TB-L · 15 extra minutes.** In a working copy of notebook 04, find **Optional teach-back**. Predict (2 min), diagnose (4), repair and assert (6), then switch roles and defend the evidence (3). Require one drill ID to prove build, capacity and successful restore. Do not pool results. Keep an untouched copy for readiness checks. In the [browser clinic](../index.html#case/clearing), use **Stress test** after **Compare with worked example** during the existing eight-minute debrief. It is a separate fixture.
+
+**Board export (optional, outside the session clock).** Open the [decision board](../index.html#capstone) and use the Local card, which opens on `cold`. Change one selector at a time, then select **Download decision brief** to save `trial-decision.md`. Swap briefs with a partner and reproduce one result from the kit. The board is a synthetic replay: it records evidence, not approval.
 
 ### Instructor answers
 

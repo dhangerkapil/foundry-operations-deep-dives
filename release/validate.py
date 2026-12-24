@@ -141,8 +141,12 @@ def check_links(files):
         elif name.endswith(".js"):
             # The browser resolves literal worksheet paths against the hub document.
             literal = r"""['"]([^'"\s]+?\.(?:md|html|json|ipynb|pptx|zip))['"]"""
-            for path in re.findall(literal, data.decode("utf-8"), re.I):
-                check_target(files, "index.html", path)
+            script = data.decode("utf-8")
+            for match in re.finditer(literal, script, re.I):
+                # An anchor's download attribute names the saved file, not a source URL.
+                if re.search(r"\.download\s*=\s*$", script[:match.start()]):
+                    continue
+                check_target(files, "index.html", match[1])
         elif name.endswith(".css"):
             for path in re.findall(r"""url\(['"]?([^'")]+)""", data.decode("utf-8"), re.I):
                 check_target(files, name, path)

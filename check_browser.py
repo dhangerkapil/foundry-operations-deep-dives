@@ -131,6 +131,24 @@ with sync_playwright() as driver:
                 page.locator('fieldset').nth(i).locator('input').nth(1-int(decision)).check()
             page.locator('form button').click()
             assert page.locator('[aria-live]').inner_text().count('Agreed') == 3, dest
+            experiments = {
+                '#case/surveillance': ('3', 'Within sample limits', '4', 'over the $95 ceiling', 'missed escalation'),
+                '#case/barrier': ('Former member', 'Deny', 'Named member', 'Allow one scoped read', 'Hold before retrieval'),
+                '#case/margin': ('11', 'Estimate $0m', '13', 'Estimate $0m', 'Withhold'),
+                '#case/clearing': ('6', '0 spare slots', '8', '2 spare slots', 'Hold all six'),
+            }
+            if dest in experiments:
+                first, expected_first, second, expected_second, stopped = experiments[dest]
+                pick = page.locator('.stress select')
+                output = page.locator('.stress output')
+                pick.first.select_option(first)
+                assert expected_first in output.inner_text()
+                pick.first.select_option(second)
+                assert expected_second in output.inner_text()
+                pick.last.select_option(index=1)
+                assert stopped in output.inner_text()
+                if dest == '#case/margin':
+                    assert '$' not in output.inner_text()
             page.locator('[aria-live] details:not(.guidance) summary').click()
             page.locator('[aria-live] .guidance summary').click()
             check_panel(panel, clinic_topics[dest.split('/')[-1]])
@@ -153,20 +171,41 @@ with sync_playwright() as driver:
         page.locator('.pager button').click()
         page.goto(url+'#capstone')
         page.locator('select').first.wait_for()
-        assert '0/4' in page.locator('[aria-live]').inner_text()
+        def brief():
+            with page.expect_download() as download:
+                page.get_by_role('button', name='Download decision brief').click()
+            assert download.value.suggested_filename == 'trial-decision.md'
+            assert page.url.endswith('#capstone')
+            return download.value.path().read_text(encoding='utf-8')
+
+        opening = brief()
+        assert 'Hold · investigate Economics, Security, Quality, Local' in opening
+        assert 'Selected · invented' in opening and 'D03-reviewer-2' in opening
         card = page.locator('.card').nth(1)
         for option in card.locator('option').all_text_contents():
             card.locator('select').select_option(option)
             cmd = card.locator('pre').inner_text().split()
             assert cmd == ['python','-B','security.py',option,'--pair']
             output = subprocess.check_output([sys.executable,*cmd[1:]],text=True)
-            summary = card.locator('p').inner_text()
+            summary = card.locator('p').first.inner_text()
             for field, marker in [('read ', 'decision='), ('refund ', 'refund='), ('writes ', 'Ledger writes=')]:
                 assert marker + summary.split(field)[1].split()[0] in output
         card.locator('select').select_option('ownerless')
         for i, variant in enumerate(['trim', 'baseline', 'corrected', 'prepared']):
             page.locator('select').nth(i).select_option(variant)
-            assert f'{i+1}/4' in page.locator('[aria-live]').inner_text()
+            assert ('Economics','Security','Quality','Local')[i] not in page.locator('[aria-live]').inner_text()
+        page.locator('.reviewGrid .card a').first.click()
+        page.locator('article').wait_for()
+        page.go_back()
+        page.locator('#select-Local').wait_for()
+        revised = brief()
+        assert 'Propose separate validation trials' in revised and 'Live approval remains on hold' in revised
+        assert '$0.005500' in revised and '$0.003400' in revised
+        assert 'security.py baseline --pair' in revised and 'quality.py corrected' in revised
+        page.locator('#select-Local').select_option('disconnected')
+        assert 'Hold · investigate Local' in brief()
+        page.get_by_role('button', name='Restore opening cases').click()
+        assert 'Selected · cold' in brief()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.goto(url+'#portal')
         page.get_by_text('Take a paired evaluation to Foundry').wait_for()
@@ -201,6 +240,8 @@ with sync_playwright() as driver:
                 assert page.locator('.pager a').last.get_attribute('href') == (links[i+1] if i+1<len(links) else '#'+track)
                 page.evaluate('document.querySelectorAll("details").forEach(d=>d.open=true)')
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), dest
+                if i == len(links)-1:
+                    assert page.locator('article a[href="#capstone"]').is_visible()
                 code = dest.split('/')[-1]
                 check_panel(page.locator('article .guidance'), lesson_topics[code[0]][int(code[1:])-1])
                 assert page.locator('article .guidance a').is_visible()
