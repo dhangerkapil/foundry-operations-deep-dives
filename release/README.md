@@ -21,7 +21,7 @@ A failed command blocks delivery. An older build can remain after a failure. Cor
 | Output | Purpose |
 | --- | --- |
 | `release/out/repo/` and `release/out/repo.zip` | GitHub source with the hub, workshop materials, tests, build tools, release guide, ignore rules and workflows. The archive opens at the repository root. |
-| `release/out/site/` | The only Pages artifact. The hub opens at `index.html`. Its Downloads menu opens `downloads.html` with relative links to the available files. |
+| `release/out/site/` | The only Pages artifact. The hub opens at `index.html`. Its Downloads menu opens `downloads.html`, which shares the hub header and links back to each workshop section. |
 | `release/out/site/workshops.zip` | Offline source and participant materials with the original hub, code and tests. Extract the whole archive so notebook imports work. Release tooling and workflows stay in the repository package. |
 
 Use a fresh extraction of `repo.zip` for the eventual GitHub repository, including `.gitignore` and `.github/workflows/`. Keep the development checkout, internal planning files, staging receipt and build folders out of that repository. Both ZIPs store entries without compression and use stable entry order, timestamps and permissions. Compare builds using identical source bytes, including line endings.

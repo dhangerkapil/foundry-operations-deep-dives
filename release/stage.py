@@ -134,7 +134,7 @@ def archive(files):
     return output.getvalue()
 
 
-def downloads(files, final):
+def downloads(files, final, header):
     # All hrefs and labels below come from the fixed manifest.
     sections = []
     for name, title in zip(LESSONS, ("Economics", "Security", "Quality", "Local"), strict=True):
@@ -169,7 +169,7 @@ def downloads(files, final):
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Workshop downloads | Foundry Operations</title><link rel="stylesheet" href="hub.css"></head>
 <body><a class="skip" href="#content">Skip to content</a>
-<header><a class="brand" href="index.html">Foundry | Operations</a><a href="index.html#guide">Setup guide</a></header>
+{header}
 <main id="content" tabindex="-1"><div class="tag">Financial services · Synthetic data</div>
 <h1>Workshop downloads</h1>{preview}
 <p>Start with the ZIP to get the source code and its companion files. Extract it,
@@ -233,7 +233,14 @@ def packages(repo, final):
     site["index.html"] = site["index.html"].replace(
         b"</nav>", b'<a href="downloads.html">Downloads</a></nav>'
     )
-    site["downloads.html"] = downloads(student, final)
+    header = re.search(r"<header>.*?</header>", site["index.html"].decode(), re.S)
+    if not header:
+        raise ValueError("Expected the workshop header in index.html")
+    # Downloads is a separate document; fragment links must reopen the hub.
+    navigation = header[0].replace('href="#', 'href="index.html#').replace(
+        'href="downloads.html"', 'href="downloads.html" aria-current="page"'
+    )
+    site["downloads.html"] = downloads(student, final, navigation)
     site["workshops.zip"] = archive(student)
     for tree in (repo, student, site):
         check_links(tree)

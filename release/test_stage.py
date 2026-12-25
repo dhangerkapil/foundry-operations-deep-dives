@@ -56,7 +56,7 @@ class StagingTests(unittest.TestCase):
         self.root = Path(temp.name)
         self.out = self.root / "release/out"
         self.put(stage.CORE | stage.MAINTAINER)
-        (self.root / "index.html").write_bytes(b'<nav></nav><script src="hub.js"></script>')
+        (self.root / "index.html").write_bytes(b'<header><nav><a href="#hub">Playlists</a><a href="#guide">Setup</a></nav></header><script src="hub.js"></script>')
         (self.root / "README.md").write_bytes(
             (stage.PLAN_LINK + " · [Source register](SOURCES.md)").encode()
         )
@@ -115,6 +115,9 @@ class StagingTests(unittest.TestCase):
             self.assertFalse((site / path).exists())
         page = (site / "downloads.html").read_text(encoding="utf-8")
         self.assertNotIn("Preview only", page)
+        self.assertIn('<a href="index.html#hub">Playlists</a>', page)
+        self.assertIn('<a href="index.html#guide">Setup</a>', page)
+        self.assertIn('<a href="downloads.html" aria-current="page">Downloads</a>', page)
         for path in stage.NOTEBOOKS | stage.DECKS | stage.RUNBOOKS | {"workshops.zip"}:
             self.assertIn(f'href="{path}" download', page)
         handler = partial(QuietHandler, directory=str(self.out))
